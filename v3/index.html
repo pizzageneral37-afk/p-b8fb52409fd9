@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07050f">
+<title>Cable Rebel | Live TV, sports, movies and more. Try it free for 10 days.</title>
+<meta name="description" content="1,000+ HD channels and over 5,000 commercial-free movies and shows on up to 5 devices. Start your 10-day free trial.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#7443ff; --purple-d:#5b2fe6; --logo:#7041F3; --lilac:#b9a4ff; --mist:#efeaff;
+  --ink:#111214; --text:#20202a; --muted:#5d5f6e; --bg:#f1f4f8; --card:#ffffff; --line:#e3e6ef;
+  --night:#07050f; --night2:#120c24;
+  --star:#fab505; --green:#91cd63;
+  --f:"Wix Madefor Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--text);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.btn-p{background:var(--purple);color:#fff;box-shadow:0 10px 30px -10px rgba(116,67,255,.7)}
+.btn-p:hover{background:var(--purple-d);transform:translateY(-1px)}
+.btn-lg{height:60px;padding:0 34px;font-size:21px}
+.btn-md{height:48px;padding:0 24px;font-size:16px}
+.btn-sm{height:38px;padding:0 18px;font-size:15px}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--mist)}
+.btn svg{width:22px;height:22px}
+
+/* ===== HERO (Netflix-style) ===== */
+.hero{position:relative;min-height:max(760px,100svh);background:var(--night);color:#fff;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.wall{position:absolute;inset:-18% -25%;z-index:-3;will-change:transform}
+.rows{position:absolute;left:50%;top:50%;width:2600px;transform:translate(-50%,-50%) rotate(-12deg) skewX(-6deg);display:grid;gap:18px;animation:wallin 2.2s var(--ease) both}
+.row{display:flex;gap:18px;width:max-content;animation:drift 120s linear infinite}
+.row:nth-child(even){animation-direction:reverse;animation-duration:150s}
+.row:nth-child(3n){animation-duration:105s}
+.row img{width:300px;height:195px;object-fit:cover;border-radius:10px;flex:none;filter:saturate(1.08)}
+@keyframes drift{to{transform:translateX(-50%)}}
+@keyframes wallin{from{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) skewX(-6deg) scale(1.12)}}
+.shade{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(ellipse 75% 65% at 50% 50%,rgba(7,5,15,.5) 0%,rgba(7,5,15,.66) 55%,rgba(7,5,15,.88) 100%),
+  linear-gradient(180deg,rgba(7,5,15,.9) 0%,rgba(7,5,15,.15) 20%,rgba(7,5,15,.1) 78%,rgba(7,5,15,.85) 100%)}
+.glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 45% 38% at 50% 58%,rgba(116,67,255,.28),rgba(116,67,255,0) 70%);pointer-events:none}
+.nav{display:flex;align-items:center;justify-content:space-between;height:88px;max-width:1280px;width:100%;margin:0 auto;padding:0 32px}
+.nav .logo img{height:40px;width:auto}
+.nav .r{display:flex;align-items:center;gap:12px}
+.nav .r a.txt{font-weight:600;font-size:15px;text-decoration:none;opacity:.9;padding:0 8px}
+.nav .r a.txt:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hc{text-shadow:0 2px 14px rgba(0,0,0,.55);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 120px;max-width:860px;margin:0 auto}
+.hc h1{text-wrap:balance;font-size:clamp(34px,4.6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em;max-width:15ch}
+.hc .sub{margin-top:16px;font-size:clamp(17px,1.6vw,22px);font-weight:600;opacity:.95}
+.ten{margin:30px 0 8px;display:flex;align-items:center;justify-content:center;gap:18px}
+.ten .n{font-size:clamp(132px,15vw,210px);line-height:.8;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#ffffff 30%,#c9b8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 40px rgba(116,67,255,.55));min-width:1.1em;text-align:right}
+.ten .l{text-align:left;font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1;letter-spacing:-.01em}
+.ten .l span{display:block;color:var(--lilac)}
+.ten .l small{display:block;margin-top:10px;font-size:15px;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.75)}
+.hc .ask{margin-top:22px;font-size:17px;opacity:.9}
+.hc .cta{margin-top:18px}
+.hc .trust{margin-top:22px;display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(255,255,255,.85)}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:18px;height:18px}
+.hc .trust a{text-underline-offset:3px}
+.hero .in{animation:up 1s var(--ease) both}
+.hero .d1{animation-delay:.15s}.hero .d2{animation-delay:.3s}.hero .d3{animation-delay:.55s}.hero .d4{animation-delay:.75s}.hero .d5{animation-delay:.9s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+
+/* arc divider + promo (Netflix) */
+.band{background:var(--night);color:#fff;position:relative;display:flow-root}
+.arc{position:relative;height:110px;margin-top:-110px;z-index:2;overflow:hidden;pointer-events:none}
+.arc::before{content:"";position:absolute;left:-30%;right:-30%;top:26px;height:520px;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:4px solid transparent;
+  background:linear-gradient(180deg,#140b2e 0%,var(--night) 40%) padding-box,linear-gradient(90deg,rgba(116,67,255,.15) 8%,#7443ff 30%,#c4b0ff 50%,#7443ff 70%,rgba(116,67,255,.15) 92%) border-box}
+.arc::after{content:"";position:absolute;left:20%;right:20%;top:34px;height:120px;background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(116,67,255,.35),transparent 70%)}
+.promo{max-width:1180px;margin:0 auto;padding:6px 32px 0}
+.promo .card{display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:18px;background:linear-gradient(100deg,#1d1440 0%,#2a1a63 55%,#1a1236 100%);border:1px solid rgba(185,164,255,.18)}
+.promo .badge{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--purple);box-shadow:0 10px 30px -8px rgba(116,67,255,.8)}
+.promo .badge img{width:38px;height:38px}
+.promo h3{font-size:20px;font-weight:700;line-height:1.3}
+.promo p{color:rgba(255,255,255,.78);font-size:15.5px}
+.promo .btn{margin-left:auto}
+
+/* on-demand row */
+.od{padding:64px 0 96px}
+.od h2{font-size:26px;font-weight:700;margin-bottom:18px}
+.od .meta{color:rgba(255,255,255,.7);font-size:15px;margin:-10px 0 18px}
+.strip{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip .track{display:flex;gap:14px;width:max-content;animation:drift 70s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.strip img{width:260px;height:169px;object-fit:cover;border-radius:12px;flex:none;transition:transform .35s var(--ease)}
+.strip img:hover{transform:scale(1.05)}
+
+/* ===== LIGHT BODY ===== */
+.sec{padding:112px 0;position:relative}
+.grid-bg{background-color:var(--bg);background-image:linear-gradient(rgba(116,67,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(116,67,255,.05) 1px,transparent 1px);background-size:56px 56px}
+.head{text-align:center;max-width:720px;margin:0 auto 56px}
+.head h2{text-wrap:balance;font-size:clamp(32px,3.6vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.head p{margin-top:14px;color:var(--muted);font-size:18px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.step .pic{background:#f4f1ff;aspect-ratio:1755/960;overflow:hidden}
+.step .pic img{width:100%;height:100%;object-fit:cover}
+.step .txt{padding:22px 24px 26px}
+.step .k{display:inline-block;font-size:14px;font-weight:700;color:var(--purple);margin-bottom:6px}
+.step h3{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.step p{color:var(--muted);font-size:16px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.incl h2{font-size:clamp(32px,3.6vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.incl p{margin-top:14px;color:var(--muted)}
+.incl ul{list-style:none;margin:26px 0 30px;display:grid;gap:14px}
+.incl li{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--ink)}
+.incl li svg{flex:none;width:24px;height:24px;margin-top:1px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:24px 24px 22px;display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;text-decoration:none}
+.plan:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(60,30,160,.45);border-color:#cdbfff}
+.plan .nm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink)}
+.plan .days{font-size:14px;font-weight:700;color:var(--purple)}
+.plan .desc{color:var(--muted);font-size:14.5px;margin:6px 0 18px}
+.plan .pr{font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1}
+.plan .pm{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.plan .save{display:inline-block;margin-left:6px;font-weight:700;color:#3f8f1c}
+.plan .go{margin-top:20px;height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;background:var(--mist);color:var(--purple)}
+.plan.best{border-color:var(--purple);background:linear-gradient(180deg,#f7f4ff,#fff 60%);box-shadow:0 22px 50px -28px rgba(116,67,255,.6)}
+.plan.best .go{background:var(--purple);color:#fff}
+.plan .tag{position:absolute;top:-12px;right:20px;background:var(--purple);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.fine{margin-top:18px;font-size:14px;color:var(--muted)}
+.fine a{color:var(--ink)}
+
+/* channels */
+.chan{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.chan .big{font-size:clamp(64px,8vw,112px);font-weight:800;letter-spacing:-.04em;line-height:.9;color:var(--purple)}
+.chan .big small{display:block;font-size:24px;letter-spacing:-.01em;color:var(--ink);margin-top:12px}
+.chan p.lead{margin-top:18px;color:var(--muted);max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;color:var(--ink);font-size:16px}
+.chips.cat span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chan h3{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 12px}
+.chan .grp+.grp{margin-top:28px}
+.vod{margin-top:28px;display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.vod b{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.vod span{color:var(--muted);font-size:15.5px;line-height:1.35}
+
+/* devices */
+.devs{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.dev{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:var(--c);transition:transform .3s var(--ease)}
+.dev:hover{transform:translateY(-4px) rotate(-1deg)}
+.dev img{position:absolute;left:0;top:16%;width:100%;height:auto}
+.dev b{position:absolute;left:16px;right:12px;bottom:14px;color:#fff;font-weight:700;font-size:16px;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+
+/* reviews */
+.revtop{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:-30px;margin-bottom:44px;font-size:16px;color:var(--muted)}
+.revtop b{color:var(--ink);font-size:18px}
+.revtop a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.rv{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.rv .track{display:flex;gap:18px;width:max-content;animation:drift 80s linear infinite;padding:6px 0 14px}
+.rv:hover .track{animation-play-state:paused}
+.rc{width:360px;flex:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.rc .stars svg{width:18px;height:18px}
+.rc q{display:block;margin:14px 0 20px;color:var(--ink);font-size:16.5px;line-height:1.5;quotes:"\201C" "\201D"}
+.rc .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--muted)}
+.rc .who b{display:block;color:var(--ink);font-weight:700}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;background:var(--purple)}
+
+/* FAQ (Netflix accordion) */
+.faq{max-width:900px;margin:0 auto;display:grid;gap:8px}
+.qa{background:#fff;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.qa button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:24px 28px;font-size:20px;font-weight:600;color:var(--ink);transition:background .2s}
+.qa button:hover{background:#f6f3ff}
+.qa .pl{flex:none;width:30px;height:30px;position:relative;transition:transform .35s var(--ease)}
+.qa .pl::before,.qa .pl::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2.5px;background:var(--purple);border-radius:2px;transform:translate(-50%,-50%)}
+.qa .pl::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa.open .pl{transform:rotate(45deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 28px 26px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:17px}
+.qa .ans a{color:var(--purple)}
+
+/* final CTA */
+.final{position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center;padding:110px 24px 120px;isolation:isolate}
+.final .wall{inset:-30% -20%}
+.final .shade{background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(7,5,15,.6),rgba(7,5,15,.95) 80%)}
+.final h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.final p{margin:14px auto 30px;max-width:36em;color:rgba(255,255,255,.85);font-size:18px}
+
+/* footer (original CR purple) */
+footer{background:var(--logo);color:#fff;padding:64px 0 40px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:32px}
+footer img{height:40px;width:auto}
+footer p{margin-top:14px;color:rgba(255,255,255,.85);font-size:15px;max-width:26em}
+footer h4{font-size:15px;font-weight:700;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
+footer ul a{text-decoration:none;color:rgba(255,255,255,.88)}
+footer ul a:hover{color:#fff;text-decoration:underline}
+.fb{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.8)}
+
+/* reveal */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rev.on{opacity:1;transform:none}
+.rev.d1{transition-delay:.08s}.rev.d2{transition-delay:.16s}.rev.d3{transition-delay:.24s}.rev.d4{transition-delay:.32s}
+
+/* mobile sticky */
+.mcta{display:none}
+
+@media (max-width:1000px){
+  .plans,.chan{grid-template-columns:1fr;gap:40px}
+  .devs{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav{height:68px;padding:0 18px}
+  .nav .logo img{height:32px}
+  .nav .r a.txt{display:none}
+  .hero{min-height:0}
+  .rows{width:1500px;gap:12px}
+  .row{gap:12px}
+  .row img{width:170px;height:111px;border-radius:7px}
+  .hc{padding:28px 20px 84px}
+  .hc h1{text-wrap:balance;font-size:34px}
+  .hc .sub{font-size:17px;margin-top:12px}
+  .ten{margin:22px 0 4px;gap:12px}
+  .ten .n{font-size:132px}
+  .ten .l{font-size:32px}
+  .ten .l small{font-size:13.5px;margin-top:8px}
+  .hc .ask{font-size:16px;margin-top:16px;max-width:22em}
+  .btn-lg{height:56px;font-size:18px;padding:0 26px;width:100%;max-width:360px}
+  .hc .trust{font-size:14px;flex-wrap:wrap;justify-content:center}
+  .arc{height:80px;margin-top:-80px}
+  .arc::before{top:20px}
+  .promo{padding:4px 16px 0}
+  .promo .card{flex-wrap:wrap;padding:20px;gap:14px}
+  .promo .badge{width:52px;height:52px}
+  .promo h3{font-size:18px}
+  .promo .btn{margin-left:0;width:100%}
+  .od{padding:48px 0 72px}
+  .od h2{font-size:22px}
+  .strip img{width:200px;height:130px}
+  .sec{padding:76px 0}
+  .head{margin-bottom:36px}
+  .head p{font-size:16px}
+  .pgrid{grid-template-columns:1fr}
+  .plan .desc{display:none}
+  .plan .nm{margin-bottom:12px}
+  .ten .l small{max-width:9em}
+  .plan .pr{font-size:36px}
+  .devs{grid-template-columns:1fr 1fr;gap:12px}
+  .dev{border-radius:16px}
+  .dev b{font-size:14.5px;left:12px;bottom:10px}
+  .devs .dev:last-child{grid-column:span 2;aspect-ratio:2/1}
+  .devs .dev:last-child img{width:50%;left:25%;top:8%}
+  .chips span{height:40px;padding:0 15px;font-size:15px}
+  .revtop{margin-top:-14px;margin-bottom:28px}
+  .rc{width:290px;padding:20px}
+  .qa button{font-size:17px;padding:20px 18px}
+  .qa .ans p{padding:18px 18px 22px;font-size:16px}
+  .qa .pl{width:24px;height:24px}
+  .qa .pl::before,.qa .pl::after{width:20px}
+  .final{padding:84px 20px 96px}
+  .fg{grid-template-columns:1fr 1fr;gap:28px}
+  .fg>div:first-child{grid-column:span 2}
+  footer{padding-bottom:110px}
+  .mcta{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:rgba(18,12,36,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .45s var(--ease)}
+  .mcta.on{transform:none}
+  .mcta .t{font-size:14px;line-height:1.25}
+  .mcta .t b{display:block;font-size:15px}
+  .mcta .btn{margin-left:auto;height:44px;padding:0 18px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rev{opacity:1;transform:none}
+  .wall{transform:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wall" id="wall" aria-hidden="true"><div class="rows"><div class="row"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"></div><div class="row"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"><img src="img/t12.jpg" alt="" width="400" height="260"><img src="img/t9.jpg" alt="" width="400" height="260"><img src="img/t13.jpg" alt="" width="400" height="260"><img src="img/t2.jpg" alt="" width="400" height="260"><img src="img/t3.jpg" alt="" width="400" height="260"><img src="img/t4.jpg" alt="" width="400" height="260"><img src="img/t1.jpg" alt="" width="400" height="260"><img src="img/t6.jpg" alt="" width="400" height="260"><img src="img/t7.jpg" alt="" width="400" height="260"><img src="img/t5.jpg" alt="" width="400" height="260"><img src="img/t8.jpg" alt="" width="400" height="260"><img src="img/t14.jpg" alt="" width="400" height="260"><img src="img/t10.jpg" alt="" width="400" height="260"><img src="img/t11.jpg" alt="" width="400" height="260"></div></div></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="nav">
+    <a class="logo" href="https://cablerebel.com/" aria-label="Cable Rebel home"><img src="img/logo-white.svg" alt="Cable Rebel" width="188" height="40"></a>
+    <div class="r">
+      <a class="txt" href="#plans">Plans</a>
+      <a class="btn btn-ghost btn-sm" href="https://cablerebel.com/Login">Log in</a>
+    </div>
+  </div>
+  <div class="hc">
+    <h1 class="in d1">Live TV, sports, movies and more</h1>
+    <p class="sub in d2">1,000+ HD channels. Plans from $24.99.</p>
+    <div class="ten in d3" aria-label="10 days free">
+      <span class="n" id="ten" aria-hidden="true">10</span>
+      <span class="l" aria-hidden="true">days<span>free</span><small>Then pick the plan that suits you</small></span>
+    </div>
+    <p class="ask in d4">Ready to watch? Create your account and start streaming today.</p>
+    <div class="cta in d4"><a class="btn btn-p btn-lg" href="https://cablerebel.com/trial">Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <p class="trust in d5"><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><defs><linearGradient id="hs"><stop offset="30%" stop-color="#fab505"/><stop offset="30%" stop-color="#d9dde6"/></linearGradient></defs><path fill="url(#hs)" d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span><a href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">4.3 out of 5 on Trustpilot</a>. Join 10,000+ people who trust us.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="arc" aria-hidden="true"></div>
+  <div class="promo rev">
+    <div class="card">
+      <div class="badge"><img src="img/mark-white.svg" alt="" width="38" height="38"></div>
+      <div>
+        <h3>Premium is our best value: 180 days for $89.99.</h3>
+        <p>That works out to about $15.00 a month, 40% less than paying monthly.</p>
+      </div>
+      <a class="btn btn-ghost btn-md" href="#plans">See all plans</a>
+    </div>
+  </div>
+  <div class="od">
+    <div class="wrap">
+      <h2 class="rev">Over 5,000 movies and shows on demand</h2>
+      <p class="meta rev">Commercial-free, right next to your live channels.</p>
+    </div>
+    <div class="strip rev" aria-hidden="true"><div class="track"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"></div></div>
+  </div>
+</section>
+
+<section class="sec grid-bg" id="how">
+  <div class="wrap">
+    <div class="head rev"><h2>How does it work?</h2><p>Three steps from sign-up to your first channel.</p></div>
+    <div class="steps">
+      <article class="step rev d1"><div class="pic"><img src="img/how1.jpg" alt="Cable Rebel plan picker" loading="lazy" width="1000" height="547"></div><div class="txt"><span class="k">Step 1</span><h3>Choose your plan</h3><p>Pick the plan that works for you, or start with the 10-day free trial. Movies, TV shows, live sports and live TV in one place.</p></div></article>
+      <article class="step rev d2"><div class="pic"><img src="img/how2.jpg" alt="Cable Rebel access details email" loading="lazy" width="1000" height="547"></div><div class="txt"><span class="k">Step 2</span><h3>Get your access details</h3><p>Once registration is complete, your login details arrive by email. Check your inbox or spam folder, or contact support.</p></div></article>
+      <article class="step rev d3"><div class="pic"><img src="img/how3.jpg" alt="Cable Rebel streaming on screen" loading="lazy" width="1000" height="547"></div><div class="txt"><span class="k">Step 3</span><h3>Start streaming</h3><p>Log in, set up your device and enjoy. Our team is here 24/7 to help you get started.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plans">
+  <div class="wrap plans">
+    <div class="incl rev">
+      <h2>Pricing and packages</h2>
+      <p>Every plan includes everything. Longer plans cost less per month. Pay by credit card or crypto.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1,000+ HD channels</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>VOD library with over 5,000 commercial-free movies and TV shows on demand</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Channels from the US, Canada, UK, Latino, Germany, Nordic, Arabic and more</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>All categories: sports, entertainment, news, kids and more</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 devices per user</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 live chat support</li>
+      </ul>
+      <a class="btn btn-p btn-md" href="https://cablerebel.com/trial">Start your 10-day free trial</a>
+    </div>
+    <div>
+      <div class="pgrid">
+        <a class="plan rev d1" href="https://cablerebel.com/register"><span class="nm">Essential <span class="days">30 days</span></span><span class="desc">Enjoy our movies and live TV channels for 30 days.</span><span class="pr">$24.99</span><span class="pm">$24.99 a month</span><span class="go">Choose Essential</span></a>
+        <a class="plan rev d2" href="https://cablerebel.com/register"><span class="nm">Plus <span class="days">90 days</span></span><span class="desc">Enjoy our movies and live TV channels for 90 days.</span><span class="pr">$51.99</span><span class="pm">About $17.33 a month<span class="save">Save 31%</span></span><span class="go">Choose Plus</span></a>
+        <a class="plan best rev d3" href="https://cablerebel.com/register"><span class="tag">Best value</span><span class="nm">Premium <span class="days">180 days</span></span><span class="desc">Enjoy our movies and live TV channels for 180 days.</span><span class="pr">$89.99</span><span class="pm">About $15.00 a month<span class="save">Save 40%</span></span><span class="go">Choose Premium</span></a>
+        <a class="plan rev d4" href="https://cablerebel.com/register"><span class="nm">Ultimate <span class="days">365 days</span></span><span class="desc">Enjoy our movies and live TV channels for 365 days. Paid annually.</span><span class="pr">$159.99</span><span class="pm">About $13.33 a month<span class="save">Save 47%</span></span><span class="go">Choose Ultimate</span></a>
+      </div>
+      <p class="fine">Savings compare each plan with paying $24.99 every 30 days. Refund requests are reviewed case by case and must be sent within 7 days. See the <a href="https://cablerebel.com/refund-policy">refund policy</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid-bg" id="channels">
+  <div class="wrap chan">
+    <div class="rev">
+      <div class="big">1,000+<small>HD channels, live</small></div>
+      <p class="lead">Live sports, news, entertainment and kids channels from home and abroad, plus a commercial-free library on demand.</p>
+      <div class="vod"><b>5,000+</b><span>commercial-free movies and TV shows on demand</span></div>
+    </div>
+    <div class="rev d2">
+      <div class="grp"><h3>Regions</h3><div class="chips"><span>US</span><span>Canada</span><span>UK</span><span>Latino</span><span>Germany</span><span>Nordic</span><span>Arabic</span><span>And more</span></div></div>
+      <div class="grp"><h3>Categories</h3><div class="chips cat"><span>Sports</span><span>Entertainment</span><span>News</span><span>Kids</span><span>And more</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="devices">
+  <div class="wrap">
+    <div class="head rev"><h2>Works across your devices</h2><p>Cable Rebel supports most compatible streaming devices. Use it on up to 5 devices per user.</p></div>
+    <div class="devs">
+      <div class="dev rev d1" style="--c:#fab504"><img src="img/dev-apple.webp" alt="" loading="lazy"><b>iOS &amp; Mac</b></div>
+      <div class="dev rev d2" style="--c:#1ea10e"><img src="img/dev-android.webp" alt="" loading="lazy"><b>Android Mobile &amp; TV</b></div>
+      <div class="dev rev d3" style="--c:#0078d3"><img src="img/dev-windows.webp" alt="" loading="lazy"><b>Windows</b></div>
+      <div class="dev rev d4" style="--c:#ff6201"><img src="img/dev-firetv.webp" alt="" loading="lazy"><b>FireStick / Fire TV</b></div>
+      <div class="dev rev d4" style="--c:#12b2e7"><img src="img/dev-kodi.webp" alt="" loading="lazy"><b>Kodi</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid-bg" id="reviews">
+  <div class="wrap">
+    <div class="head rev"><h2>Join 10,000+ people who trust us</h2></div>
+    <p class="revtop rev"><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><defs><linearGradient id="hs"><stop offset="30%" stop-color="#fab505"/><stop offset="30%" stop-color="#d9dde6"/></linearGradient></defs><path fill="url(#hs)" d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><b>4.3 Excellent</b><span>from 22 reviews on</span><a href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">Trustpilot</a></p>
+  </div>
+  <div class="rv rev"><div class="track"><figure class="rc"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>Been here for 4 years now and I’ve enjoyed every minute. You can’t go wrong with this service provider. Cable Rebel is the best.</q><figcaption class="who"><span class="av" style="background:#7443ff">NS</span><span><b>Navelle Saunders</b>Nov 5, 2026, Trustpilot</span></figcaption></figure><figure class="rc"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>I love the service especially all the programming choices not to mention the price paid for them.</q><figcaption class="who"><span class="av" style="background:#20202a">MM</span><span><b>Mark Mckinney</b>Nov 22, 2026, Trustpilot</span></figcaption></figure><figure class="rc"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>Great customer service experience! The support tech was patient and very helpful. He asked a few questions and told me what to do and everything is working great. Thanks.</q><figcaption class="who"><span class="av" style="background:#5b2fe6">CM</span><span><b>Cathy Moore</b>Nov 23, 2026, Trustpilot</span></figcaption></figure><figure class="rc"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>I’ve only been using them a short time, but they have delivered everything that they said they would. I look forward to using their service for a long time.</q><figcaption class="who"><span class="av" style="background:#3b2a7a">K</span><span><b>Kristine</b>Nov 5, 2026, Trustpilot</span></figcaption></figure><figure class="rc"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>Reliable application with minimal issues. The app needs more sorting functions for “My List”. Customer service is great. Every channel I need available.</q><figcaption class="who"><span class="av" style="background:#7443ff">RO</span><span><b>Ryan ONeill</b>Nov 17, 2026, Trustpilot</span></figcaption></figure><figure class="rc"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>always get help very quick if i need help,great service</q><figcaption class="who"><span class="av" style="background:#20202a">M</span><span><b>marvin</b>Nov 24, 2026, Trustpilot</span></figcaption></figure><figure class="rc" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>Been here for 4 years now and I’ve enjoyed every minute. You can’t go wrong with this service provider. Cable Rebel is the best.</q><figcaption class="who"><span class="av" style="background:#7443ff">NS</span><span><b>Navelle Saunders</b>Nov 5, 2026, Trustpilot</span></figcaption></figure><figure class="rc" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>I love the service especially all the programming choices not to mention the price paid for them.</q><figcaption class="who"><span class="av" style="background:#20202a">MM</span><span><b>Mark Mckinney</b>Nov 22, 2026, Trustpilot</span></figcaption></figure><figure class="rc" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>Great customer service experience! The support tech was patient and very helpful. He asked a few questions and told me what to do and everything is working great. Thanks.</q><figcaption class="who"><span class="av" style="background:#5b2fe6">CM</span><span><b>Cathy Moore</b>Nov 23, 2026, Trustpilot</span></figcaption></figure><figure class="rc" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>I’ve only been using them a short time, but they have delivered everything that they said they would. I look forward to using their service for a long time.</q><figcaption class="who"><span class="av" style="background:#3b2a7a">K</span><span><b>Kristine</b>Nov 5, 2026, Trustpilot</span></figcaption></figure><figure class="rc" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>Reliable application with minimal issues. The app needs more sorting functions for “My List”. Customer service is great. Every channel I need available.</q><figcaption class="who"><span class="av" style="background:#7443ff">RO</span><span><b>Ryan ONeill</b>Nov 17, 2026, Trustpilot</span></figcaption></figure><figure class="rc" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><q>always get help very quick if i need help,great service</q><figcaption class="who"><span class="av" style="background:#20202a">M</span><span><b>marvin</b>Nov 24, 2026, Trustpilot</span></figcaption></figure></div></div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head rev"><h2>Frequently asked questions</h2></div>
+    <div class="faq"><div class="qa rev open"><button type="button" aria-expanded="true" aria-controls="a0" id="q0">What is Cable Rebel?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a0" role="region" aria-labelledby="q0"><div><p>Cable Rebel is a streaming service with movies, TV shows, live sports and live TV in one place. You get 1,000+ HD channels and a library of over 5,000 commercial-free movies and shows on demand.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Is there a free trial?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Yes. You can start a 10-day free trial when you create your account. The offer details shown at signup apply.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a2" id="q2">How much does it cost?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Essential is $24.99 for 30 days, Plus is $51.99 for 90 days, Premium is $89.99 for 180 days and Ultimate is $159.99 for 365 days. Every plan includes all channels and the full on-demand library.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a3" id="q3">Which devices can I use?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Cable Rebel works on iOS and Mac, Android mobile and TV, FireStick and Fire TV, Windows and Kodi, and supports most compatible streaming devices.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a4" id="q4">How many devices can I watch on?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>Up to 5 devices per user.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a5" id="q5">How do I get my login details?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p>Once registration is complete, your access details are sent by email. Check your inbox and spam folder, or contact support if you need help.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a6" id="q6">How can I pay?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p>You can pay by credit card or crypto.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a7" id="q7">Can I cancel or get a refund?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a7" role="region" aria-labelledby="q7"><div><p>You can cancel renewal through support or your account. Refund requests are reviewed case by case and must be sent within 7 days of purchase or renewal. See the <a href="https://cablerebel.com/refund-policy">refund policy</a> for details.</p></div></div></div><div class="qa rev"><button type="button" aria-expanded="false" aria-controls="a8" id="q8">How do I contact support?<span class="pl" aria-hidden="true"></span></button><div class="ans" id="a8" role="region" aria-labelledby="q8"><div><p>Our team is available 24/7 on live chat, or email <a href="mailto:support@cablerebel.com">support@cablerebel.com</a>.</p></div></div></div></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wall" aria-hidden="true"><div class="rows"><div class="row"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"></div><div class="row"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"></div><div class="row"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"></div><div class="row"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"></div><div class="row"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t5.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t3.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t6.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t4.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t9.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t10.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t11.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t1.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t12.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t8.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t2.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t13.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t14.jpg" alt="" loading="lazy" width="400" height="260"><img src="img/t7.jpg" alt="" loading="lazy" width="400" height="260"></div></div></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="rev">
+    <h2>Ready to watch? Your first 10 days are free.</h2>
+    <p>1,000+ HD channels and 5,000+ movies and shows on up to 5 devices. Plans from $24.99 when you're ready.</p>
+    <a class="btn btn-p btn-lg" href="https://cablerebel.com/trial">Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><img src="img/logo-white.svg" alt="Cable Rebel" width="188" height="40"><p>Movies, TV shows, live sports and live TV in one place, on the screens you already own.</p></div>
+      <div><h4>Discover</h4><ul><li><a href="https://cablerebel.com/">Home</a></li><li><a href="#plans">Pricing</a></li><li><a href="https://cablerebel.com/blog">Blog</a></li><li><a href="https://cablerebel.com/Login">Log in</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="https://cablerebel.com/privacy-policy">Privacy Policy</a></li><li><a href="https://cablerebel.com/terms-of-service">Terms of Service</a></li><li><a href="https://cablerebel.com/refund-policy">Refund Policy</a></li></ul></div>
+      <div><h4>Support</h4><ul><li>24/7 live chat</li><li><a href="mailto:support@cablerebel.com">support@cablerebel.com</a></li><li><a href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">Trustpilot reviews</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Cable Rebel. All rights reserved.</span><span>Pay by credit card or crypto</span></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <span class="t"><b>10 days free</b>Plans from $24.99</span>
+  <a class="btn btn-p" href="https://cablerebel.com/trial">Start free trial</a>
+</div>
+
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // counter on the 10
+  var el=document.getElementById('ten');
+  if(el&&!rm){var t0=null,d=1400;el.textContent='0';
+    setTimeout(function(){requestAnimationFrame(function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(e*10);if(p<1)requestAnimationFrame(s);});},650);}
+  // parallax on the tile wall + sticky bar
+  var w=document.getElementById('wall'),hero=document.getElementById('top'),m=document.getElementById('mcta'),tick=false;
+  function f(){var y=window.scrollY,h=hero.offsetHeight;
+    if(!rm&&y<h){w.style.transform='translate3d(0,'+(y*0.35).toFixed(1)+'px,0) scale('+(1+y/h*0.06).toFixed(3)+')';}
+    m.classList.toggle('on',y>h*0.85);tick=false;}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(f);}},{passive:true});f();
+  // reveals
+  var els=document.querySelectorAll('.rev');
+  if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(x){io.observe(x);});}
+  else els.forEach(function(x){x.classList.add('on');});
+  // accordion
+  document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){
+    var q=b.parentNode,open=q.classList.contains('open');
+    document.querySelectorAll('.qa.open').forEach(function(o){o.classList.remove('open');o.querySelector('button').setAttribute('aria-expanded','false');});
+    if(!open){q.classList.add('open');b.setAttribute('aria-expanded','true');}
+  });});
+})();
+</script>
+</body>
+</html>

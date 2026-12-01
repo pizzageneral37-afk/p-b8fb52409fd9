@@ -82,6 +82,75 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .d1{animation-delay:.15s}.hero .d2{animation-delay:.3s}.hero .d3{animation-delay:.55s}.hero .d4{animation-delay:.75s}.hero .d5{animation-delay:.9s}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 
+
+/* ===== v3.1 fast phone signup + OTP (in-place) ===== */
+.stage{flex:1;display:grid;width:100%}
+.stage>.pane{grid-area:1/1;transition:opacity .55s var(--ease),transform .55s var(--ease),visibility 0s linear 0s}
+.stage>.pane.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+.stage>.hc.off{transform:translateY(-24px) scale(.98)}
+.stage>.otp.off{transform:translateY(28px)}
+.fast{margin-top:18px;width:100%;max-width:640px;text-shadow:none}
+.fast .row1{display:flex;gap:10px;align-items:stretch}
+.fld{flex:1;display:flex;align-items:stretch;min-width:0;height:60px;border-radius:14px;background:rgba(14,10,28,.62);border:1px solid rgba(255,255,255,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s}
+.fld:focus-within{border-color:#c4b0ff;box-shadow:0 0 0 4px rgba(116,67,255,.35)}
+.fld.err{border-color:#ff8a8a;box-shadow:0 0 0 4px rgba(255,90,90,.18)}
+.cc{position:relative;flex:none;display:flex;align-items:center;gap:7px;padding:0 12px 0 16px;border-right:1px solid rgba(255,255,255,.18);font-size:17px;font-weight:600;color:#fff}
+.cc .fl{font-size:21px;line-height:1}
+.cc svg{width:14px;height:14px;opacity:.7}
+.cc select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px;width:100%}
+.ph{position:relative;flex:1;min-width:0}
+.ph input{width:100%;height:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:18px;font-weight:500;padding:20px 16px 4px;letter-spacing:.01em}
+.ph label{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;color:rgba(255,255,255,.7);pointer-events:none;transition:all .18s var(--ease)}
+.ph input:focus+label,.ph input:not(:placeholder-shown)+label{top:15px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
+.fast .go{height:60px;padding:0 26px;font-size:19px;border-radius:14px;flex:none}
+.fast .go .sp{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+.fast.busy .go .sp{display:block}.fast.busy .go svg{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fast .msg{min-height:0;margin-top:8px;font-size:14px;color:#ffb3b3;text-align:left;padding-left:4px}
+.fast .msg:empty{display:none}
+.fast .fine{margin-top:10px;font-size:13px;color:rgba(255,255,255,.62)}
+.fast .fine a{color:rgba(255,255,255,.85);text-underline-offset:3px}
+.orline{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;margin:20px auto 0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.orline::before,.orline::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2)}
+.hc .orline+.cta{margin-top:14px}
+/* OTP pane */
+.otp{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 120px;max-width:760px;margin:0 auto;width:100%;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.otp .kick{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:rgba(116,67,255,.22);border:1px solid rgba(185,164,255,.35);font-size:13.5px;font-weight:700;letter-spacing:.02em;color:#e3d9ff;text-shadow:none}
+.otp .kick i{width:8px;height:8px;border-radius:50%;background:#91cd63;box-shadow:0 0 0 4px rgba(145,205,99,.2)}
+.otp h2{margin-top:20px;font-size:clamp(34px,4.6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.otp .to{margin-top:14px;font-size:clamp(17px,1.6vw,21px);font-weight:500;color:rgba(255,255,255,.9)}
+.otp .to b{font-weight:700;color:#fff;white-space:nowrap}
+.otp .chg{margin-top:8px;font-size:15.5px;font-weight:600;color:var(--lilac);text-decoration:underline;text-underline-offset:4px}
+.otp .chg:hover{color:#fff}
+.boxes{margin-top:34px;display:flex;gap:12px;justify-content:center;text-shadow:none}
+.boxes input{width:68px;height:84px;border-radius:16px;text-align:center;font:inherit;font-size:38px;font-weight:800;color:#fff;caret-color:var(--lilac);background:rgba(14,10,28,.62);border:1.5px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:0;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease),background .2s}
+.boxes input:focus{border-color:#c4b0ff;box-shadow:0 0 0 4px rgba(116,67,255,.38);transform:translateY(-2px)}
+.boxes input.f{background:rgba(116,67,255,.28);border-color:rgba(196,176,255,.7)}
+.boxes .gap{width:10px}
+.boxes.bad input{border-color:#ff8a8a;animation:shake .4s}
+.boxes.ok input{border-color:#91cd63;background:rgba(145,205,99,.18)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.otp .oerr{margin-top:12px;font-size:15px;font-weight:600;color:#ffb3b3;min-height:22px}
+.otp .verify{margin-top:10px;min-width:340px}
+.otp .verify[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.otp .rs{margin-top:20px;font-size:15.5px;color:rgba(255,255,255,.78)}
+.otp .rs button{color:var(--lilac);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.otp .rs button:hover{color:#fff}
+.otp .rs .cd{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+.otp .demo{margin-top:26px;font-size:13px;color:rgba(255,255,255,.55);max-width:34em}
+.otp .done{display:none;flex-direction:column;align-items:center}
+.otp.ok .done{display:flex}.otp.ok .form{display:none}
+.tick{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--purple);box-shadow:0 18px 60px -10px rgba(116,67,255,.9);animation:pop .6s var(--ease) both}
+.tick svg{width:48px;height:48px}
+.tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .25s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.otp .done h2{margin-top:24px}
+.otp .done .btn{margin-top:26px}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-200%);visibility:hidden;z-index:60;padding:12px 18px;border-radius:14px;background:rgba(18,12,36,.94);border:1px solid rgba(185,164,255,.3);color:#fff;font-size:15px;font-weight:600;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);transition:transform .45s var(--ease)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+body.verifying .mcta{display:none}
+
 /* arc divider + promo (Netflix) */
 .band{background:var(--night);color:#fff;position:relative;display:flow-root}
 .arc{position:relative;height:110px;margin-top:-110px;z-index:2;overflow:hidden;pointer-events:none}
@@ -287,6 +356,19 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   .mcta .t{font-size:14px;line-height:1.25}
   .mcta .t b{display:block;font-size:15px}
   .mcta .btn{margin-left:auto;height:44px;padding:0 18px;font-size:15px}
+
+  .fast .row1{flex-direction:column;gap:10px}
+  .fld{height:58px;flex:none}
+  .fast .go{width:100%;height:56px;font-size:18px}
+  .fast .fine{font-size:12.5px}
+  .orline{margin-top:16px}
+  .otp{padding:28px 20px 84px}
+  .otp h2{font-size:34px}
+  .otp .to{font-size:16.5px}
+  .boxes{gap:8px;margin-top:28px}
+  .boxes input{width:calc((100vw - 40px - 56px)/6);max-width:52px;height:64px;font-size:28px;border-radius:12px}
+  .boxes .gap{width:8px}
+  .otp .verify{min-width:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -307,7 +389,8 @@ footer ul a:hover{color:#fff;text-decoration:underline}
       <a class="btn btn-ghost btn-sm" href="https://cablerebel.com/Login">Log in</a>
     </div>
   </div>
-  <div class="hc">
+  <div class="stage" id="stage">
+  <div class="hc pane" id="paneA">
     <h1 class="in d1">Live TV, sports, movies and more</h1>
     <p class="sub in d2">1,000+ HD channels. Plans from $24.99.</p>
     <div class="ten in d3" aria-label="10 days free">
@@ -315,8 +398,43 @@ footer ul a:hover{color:#fff;text-decoration:underline}
       <span class="l" aria-hidden="true">days<span>free</span><small>Then pick the plan that suits you</small></span>
     </div>
     <p class="ask in d4">Ready to watch? Create your account and start streaming today.</p>
+    <form class="fast in d4" id="fast" novalidate autocomplete="on">
+      <div class="row1">
+        <div class="fld" id="fld">
+          <label class="cc" title="Country code"><span class="fl" id="ccFlag">🇺🇸</span><span id="ccDial">+1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            <select id="cc" name="country" aria-label="Country code"><option value="US" data-d="1" data-f="🇺🇸" selected>United States (+1)</option><option value="CA" data-d="1" data-f="🇨🇦">Canada (+1)</option><option value="GB" data-d="44" data-f="🇬🇧">United Kingdom (+44)</option><option value="IE" data-d="353" data-f="🇮🇪">Ireland (+353)</option><option value="AU" data-d="61" data-f="🇦🇺">Australia (+61)</option><option value="NZ" data-d="64" data-f="🇳🇿">New Zealand (+64)</option><option value="DE" data-d="49" data-f="🇩🇪">Germany (+49)</option><option value="AT" data-d="43" data-f="🇦🇹">Austria (+43)</option><option value="CH" data-d="41" data-f="🇨🇭">Switzerland (+41)</option><option value="NL" data-d="31" data-f="🇳🇱">Netherlands (+31)</option><option value="BE" data-d="32" data-f="🇧🇪">Belgium (+32)</option><option value="FR" data-d="33" data-f="🇫🇷">France (+33)</option><option value="ES" data-d="34" data-f="🇪🇸">Spain (+34)</option><option value="PT" data-d="351" data-f="🇵🇹">Portugal (+351)</option><option value="IT" data-d="39" data-f="🇮🇹">Italy (+39)</option><option value="SE" data-d="46" data-f="🇸🇪">Sweden (+46)</option><option value="NO" data-d="47" data-f="🇳🇴">Norway (+47)</option><option value="DK" data-d="45" data-f="🇩🇰">Denmark (+45)</option><option value="FI" data-d="358" data-f="🇫🇮">Finland (+358)</option><option value="IS" data-d="354" data-f="🇮🇸">Iceland (+354)</option><option value="PL" data-d="48" data-f="🇵🇱">Poland (+48)</option><option value="GR" data-d="30" data-f="🇬🇷">Greece (+30)</option><option value="MX" data-d="52" data-f="🇲🇽">Mexico (+52)</option><option value="PR" data-d="1" data-f="🇵🇷">Puerto Rico (+1)</option><option value="DO" data-d="1" data-f="🇩🇴">Dominican Republic (+1)</option><option value="CO" data-d="57" data-f="🇨🇴">Colombia (+57)</option><option value="PE" data-d="51" data-f="🇵🇪">Peru (+51)</option><option value="CL" data-d="56" data-f="🇨🇱">Chile (+56)</option><option value="AR" data-d="54" data-f="🇦🇷">Argentina (+54)</option><option value="BR" data-d="55" data-f="🇧🇷">Brazil (+55)</option><option value="VE" data-d="58" data-f="🇻🇪">Venezuela (+58)</option><option value="EC" data-d="593" data-f="🇪🇨">Ecuador (+593)</option><option value="AE" data-d="971" data-f="🇦🇪">United Arab Emirates (+971)</option><option value="SA" data-d="966" data-f="🇸🇦">Saudi Arabia (+966)</option><option value="QA" data-d="974" data-f="🇶🇦">Qatar (+974)</option><option value="KW" data-d="965" data-f="🇰🇼">Kuwait (+965)</option><option value="JO" data-d="962" data-f="🇯🇴">Jordan (+962)</option><option value="LB" data-d="961" data-f="🇱🇧">Lebanon (+961)</option><option value="EG" data-d="20" data-f="🇪🇬">Egypt (+20)</option><option value="MA" data-d="212" data-f="🇲🇦">Morocco (+212)</option><option value="IL" data-d="972" data-f="🇮🇱">Israel (+972)</option><option value="TR" data-d="90" data-f="🇹🇷">Turkey (+90)</option><option value="IN" data-d="91" data-f="🇮🇳">India (+91)</option><option value="PH" data-d="63" data-f="🇵🇭">Philippines (+63)</option><option value="ZA" data-d="27" data-f="🇿🇦">South Africa (+27)</option></select></label>
+          <div class="ph"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder=" " aria-describedby="fastMsg"><label for="phone">Phone number</label></div>
+        </div>
+        <button class="btn btn-p go" type="submit">Start free trial <span class="sp" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="msg" id="fastMsg" role="alert"></p>
+      <p class="fine">We'll text you a 6-digit code to verify your number. By continuing you agree to our <a href="https://cablerebel.com/privacy-policy">Privacy Policy</a>.</p>
+    </form>
+    <p class="orline in d4" aria-hidden="true">or</p>
     <div class="cta in d4"><a class="btn btn-p btn-lg" href="https://cablerebel.com/trial">Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
     <p class="trust in d5"><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><defs><linearGradient id="hs"><stop offset="30%" stop-color="#fab505"/><stop offset="30%" stop-color="#d9dde6"/></linearGradient></defs><path fill="url(#hs)" d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span><a href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">4.3 out of 5 on Trustpilot</a>. Join 10,000+ people who trust us.</span></p>
+  </div>
+  <section class="otp pane off" id="paneB" aria-labelledby="otpH" aria-hidden="true">
+    <div class="form">
+      <span class="kick"><i></i>Almost there · Verify your number</span>
+      <h2 id="otpH">Enter the 6-digit code</h2>
+      <p class="to">We sent it to <b id="otpTo">+1 (555) 010-0123</b></p>
+      <button type="button" class="chg" id="chg">Change number</button>
+      <form id="otpForm" novalidate>
+        <div class="boxes" id="boxes" role="group" aria-label="6-digit verification code"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Digit 1 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 2 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 3 of 6"><span class="gap" aria-hidden="true"></span><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 4 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 5 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 6 of 6"></div>
+        <p class="oerr" id="oerr" role="alert"></p>
+        <button class="btn btn-p btn-lg verify" id="verify" type="submit" disabled>Verify and start watching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </form>
+      <p class="rs" id="rs" aria-live="polite"></p>
+      <p class="demo">Preview demo: no SMS is sent and nothing is submitted. Any 6 digits verify; 000000 shows the error state.</p>
+    </div>
+    <div class="done" aria-live="polite">
+      <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h2>Number verified</h2>
+      <p class="to">Next, finish your account to start your 10 days free.</p>
+      <a class="btn btn-p btn-lg" href="https://cablerebel.com/trial">Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
   </div>
 </header>
 
@@ -445,6 +563,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status"></div>
 <div class="mcta" id="mcta">
   <span class="t"><b>10 days free</b>Plans from $24.99</span>
   <a class="btn btn-p" href="https://cablerebel.com/trial">Start free trial</a>
@@ -467,6 +586,57 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   var els=document.querySelectorAll('.rev');
   if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(x){io.observe(x);});}
   else els.forEach(function(x){x.classList.add('on');});
+
+  // ===== v3.1 fast phone signup + OTP demo (no network calls) =====
+  var stage=document.getElementById('stage'),A=document.getElementById('paneA'),B=document.getElementById('paneB'),
+      fast=document.getElementById('fast'),cc=document.getElementById('cc'),ph=document.getElementById('phone'),fld=document.getElementById('fld'),
+      msg=document.getElementById('fastMsg'),boxes=[].slice.call(document.querySelectorAll('#boxes input')),bw=document.getElementById('boxes'),
+      vb=document.getElementById('verify'),oerr=document.getElementById('oerr'),rs=document.getElementById('rs'),to=document.getElementById('otpTo'),toast=document.getElementById('toast'),timer=null;
+  function opt(){return cc.options[cc.selectedIndex];}
+  function syncCC(){var o=opt();document.getElementById('ccFlag').textContent=o.getAttribute('data-f');document.getElementById('ccDial').textContent='+'+o.getAttribute('data-d');}
+  cc.addEventListener('change',function(){syncCC();ph.focus();});
+  function digits(v){return (v||'').replace(/\D/g,'');}
+  function fmt(d){ if(opt().value!=='US'&&opt().value!=='CA')return d.replace(/(\d{3,4})(?=\d)/g,'$1 ').trim();
+    d=d.slice(0,10); if(d.length<4)return d; if(d.length<7)return '('+d.slice(0,3)+') '+d.slice(3); return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);}
+  ph.addEventListener('input',function(){var d=digits(ph.value);if(opt().value==='US'||opt().value==='CA'){if(d.length===11&&d[0]==='1')d=d.slice(1);}ph.value=fmt(d);fld.classList.remove('err');msg.textContent='';});
+  function showToast(t){toast.textContent=t;toast.classList.add('on');clearTimeout(showToast.t);showToast.t=setTimeout(function(){toast.classList.remove('on');},2600);}
+  function go(toB,push){
+    A.classList.toggle('off',toB);B.classList.toggle('off',!toB);A.setAttribute('aria-hidden',toB);B.setAttribute('aria-hidden',!toB);
+    if('inert' in A){A.inert=toB;B.inert=!toB;}
+    document.body.classList.toggle('verifying',toB);
+    if(push&&history.pushState)history.pushState({v:toB},'',toB?'#verify':location.pathname+location.search);
+    if(toB){B.classList.remove('ok');clearBoxes();startCd();var tp=document.getElementById('top').getBoundingClientRect().top;if(tp<-40)window.scrollTo({top:0,behavior:rm?'auto':'smooth'});setTimeout(function(){boxes[0].focus({preventScroll:true});},rm?0:420);}
+    else{clearInterval(timer);setTimeout(function(){ph.focus({preventScroll:true});},rm?0:420);}
+  }
+  fast.addEventListener('submit',function(e){e.preventDefault();var d=digits(ph.value),c=opt().value,min=(c==='US'||c==='CA')?10:7;
+    if(d.length<min){fld.classList.add('err');msg.textContent=d.length?'Enter a valid phone number.':'Enter your phone number to get a code.';ph.focus();return;}
+    to.textContent='+'+opt().getAttribute('data-d')+' '+fmt(d);
+    fast.classList.add('busy');setTimeout(function(){fast.classList.remove('busy');go(true,true);},rm?0:650);});
+  document.getElementById('chg').addEventListener('click',function(){if(location.hash==='#verify'&&history.state&&history.state.v)history.back();else go(false,true);});
+  window.addEventListener('popstate',function(){go(location.hash==='#verify',false);});
+  function code(){return boxes.map(function(b){return b.value;}).join('');}
+  function clearBoxes(){boxes.forEach(function(b){b.value='';b.classList.remove('f');});bw.classList.remove('bad','ok');oerr.textContent='';vb.disabled=true;}
+  function upd(){boxes.forEach(function(b){b.classList.toggle('f',!!b.value);});var c=code();vb.disabled=c.length!==6;bw.classList.remove('bad');oerr.textContent='';if(c.length===6)setTimeout(verify,rm?0:250);}
+  function fill(from,str){var ds=digits(str).split('');for(var i=from;i<6&&ds.length;i++)boxes[i].value=ds.shift();var n=Math.min(5,from+digits(str).length);boxes[n].focus();upd();}
+  boxes.forEach(function(b,i){
+    b.addEventListener('input',function(){var v=digits(b.value);if(v.length>1){b.value='';fill(i,v);return;}b.value=v;if(v&&i<5)boxes[i+1].focus();upd();});
+    b.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!b.value&&i>0){boxes[i-1].value='';boxes[i-1].focus();upd();e.preventDefault();}
+      else if(e.key==='ArrowLeft'&&i>0){boxes[i-1].focus();e.preventDefault();}else if(e.key==='ArrowRight'&&i<5){boxes[i+1].focus();e.preventDefault();}});
+    b.addEventListener('paste',function(e){var t=(e.clipboardData||window.clipboardData).getData('text');e.preventDefault();fill(i,t);});
+    b.addEventListener('focus',function(){b.select();});
+  });
+  var busy=false;
+  function verify(){if(busy||code().length!==6)return;busy=true;vb.disabled=true;
+    setTimeout(function(){busy=false;
+      if(code()==='000000'){bw.classList.add('bad');oerr.textContent='Incorrect verification code. Check the code and try again.';vb.disabled=false;boxes[5].focus();return;}
+      bw.classList.add('ok');clearInterval(timer);setTimeout(function(){B.classList.add('ok');},rm?0:450);},rm?0:600);}
+  document.getElementById('otpForm').addEventListener('submit',function(e){e.preventDefault();verify();});
+  function startCd(){var n=30;clearInterval(timer);
+    function r(){if(n>0){rs.innerHTML='Didn\u2019t get it? Resend code in <span class="cd">0:'+(n<10?'0':'')+n+'</span>';}else{clearInterval(timer);rs.innerHTML='Didn\u2019t get it? <button type="button" id="resend">Resend code</button>';
+      document.getElementById('resend').onclick=function(){showToast('New code sent (demo, no SMS sent)');clearBoxes();boxes[0].focus();startCd();};}n--;}
+    r();timer=setInterval(r,1000);}
+  syncCC();
+  if(location.hash==='#verify'){var qp=new URLSearchParams(location.search);ph.value=fmt(digits(qp.get('p')||'5550100123'));to.textContent='+1 '+ph.value;go(true,false);}
   // accordion
   document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){
     var q=b.parentNode,open=q.classList.contains('open');
