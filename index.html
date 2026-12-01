@@ -110,7 +110,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .msg{margin-top:8px;font-size:14px;color:#ffb3b3;text-align:left;padding-left:4px}
 .msg:empty{display:none}
 .fast .fine{margin-top:10px;font-size:13px;color:rgba(255,255,255,.62)}
-.fine a,.consent a{color:rgba(255,255,255,.85);text-underline-offset:3px}
+.hero .fine a,.hero .consent a{color:rgba(255,255,255,.85);text-underline-offset:3px}
 /* Turnstile slot (Cloudflare widget renders inside .ts) */
 .tsr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
 .tsr>div{overflow:hidden}
@@ -186,11 +186,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .done .acts{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
 .done .acts .rs{margin:0;font-size:15px}
 .done .more{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:rgba(255,255,255,.7)}
-.next{list-style:none;counter-reset:n;padding:28px;border-radius:24px;background:rgba(14,10,28,.72);border:1px solid rgba(185,164,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-shadow:none;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.next ol{list-style:none}.next{padding:28px;border-radius:24px;background:rgba(14,10,28,.72);border:1px solid rgba(185,164,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-shadow:none;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 .next h3{font-size:15px;font-weight:700;color:var(--lilac);margin-bottom:6px}
-.next li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
-.next li:first-of-type{border-top:0}
-.next li::before{content:counter(n);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(116,67,255,.25);color:#e3d9ff;border:1px solid rgba(185,164,255,.35)}
+.next li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.next li:first-child{border-top:0}
+.next li .nb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(116,67,255,.25);color:#e3d9ff;border:1px solid rgba(185,164,255,.35)}
 .next b{display:block;font-size:17px;color:#fff;line-height:1.3}
 .next p{margin-top:4px;font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.5}
 .next p a{color:#fff;text-underline-offset:3px}
@@ -526,14 +526,13 @@ footer ul a:hover{color:#fff;text-decoration:underline}
         <p class="rs" id="mrs" aria-live="polite"></p>
         <p class="more"><button type="button" class="lnk" id="chgMail">Change email</button><a class="lnk" href="https://cablerebel.com/cr-chat">Chat with us 24/7</a></p>
       </div>
-      <ol class="next" aria-label="What happens next">
-        <h3>What's next</h3>
-        <li><span><b>Open the email from Cable Rebel</b><p>The subject is “Your Cable Rebel trial is live”. If it isn't there in a few minutes, check your spam folder.</p></span></li>
-        <li><span><b>Set your password and log in</b><p>Use your username and new password at <a href="https://cablerebel.com/Login">cablerebel.com/Login</a>.</p></span></li>
-        <li><span><b>Add your devices</b><p>iOS and Mac, Android mobile and TV, FireStick and Fire TV, Windows and Kodi. Watch on up to 5 devices.</p>
+      <div class="next"><h3 id="nextH">What's next</h3><ol aria-labelledby="nextH">
+        <li><span class="nb" aria-hidden="true">1</span><span><b>Open the email from Cable Rebel</b><p>The subject is “Your Cable Rebel trial is live”. If it isn't there in a few minutes, check your spam folder.</p></span></li>
+        <li><span class="nb" aria-hidden="true">2</span><span><b>Set your password and log in</b><p>Use your username and new password at <a href="https://cablerebel.com/Login">cablerebel.com/Login</a>.</p></span></li>
+        <li><span class="nb" aria-hidden="true">3</span><span><b>Add your devices</b><p>iOS and Mac, Android mobile and TV, FireStick and Fire TV, Windows and Kodi. Watch on up to 5 devices.</p>
           <span class="devmini" aria-hidden="true"><span style="--c:#fbb000"><img src="img/dev-apple.webp" alt=""></span><span style="--c:#1fa50c"><img src="img/dev-android.webp" alt=""></span><span style="--c:#0a74d8"><img src="img/dev-windows.webp" alt=""></span><span style="--c:#ff6200"><img src="img/dev-firetv.webp" alt=""></span><span style="--c:#17b2e7"><img src="img/dev-kodi.webp" alt=""></span></span></span></li>
-        <li class="trial"><span><b>Your 10 days free run until <em id="trialEnd">December 11, 2026</em></b><p>1,000+ HD channels and 5,000+ movies and shows. When the trial ends, pick a plan from $24.99.</p></span></li>
-      </ol>
+        <li class="trial"><span class="nb" aria-hidden="true">4</span><span><b>Your 10 days free run until <em id="trialEnd">December 11, 2026</em></b><p>1,000+ HD channels and 5,000+ movies and shows. When the trial ends, pick a plan from $24.99.</p></span></li>
+      </ol></div>
     </div>
   </section>
   </div>
@@ -806,7 +805,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   // deep links for review: #verify, #email, #done
   if(location.hash in panes&&location.hash){ph.value='(555) 010-0123';fullPhone='+1 (555) 010-0123';$('otpTo').textContent=fullPhone;$('mailPh').textContent=fullPhone;
     var end=new Date(Date.now()+10*864e5);$('trialEnd').textContent=end.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    if(location.hash==='#done'){em.value='alex@example.com';$('doneMail').textContent='alex@example.com';}
+    if(location.hash==='#done'){em.value='alex@gmail.com';$('doneMail').textContent='alex@gmail.com';}
     show(location.hash,false);}
   // accordion
   document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){
