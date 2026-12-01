@@ -83,12 +83,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 
 
-/* ===== v3.1 fast phone signup + OTP (in-place) ===== */
-.stage{flex:1;display:grid;width:100%}
+/* ===== v3.2 signup flow: phone > Turnstile > code > email > inbox (in-place) ===== */
+.hero{overflow:clip}.stage{flex:1;display:grid;width:100%;position:relative}
 .stage>.pane{grid-area:1/1;transition:opacity .55s var(--ease),transform .55s var(--ease),visibility 0s linear 0s}
-.stage>.pane.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+.stage>.pane.off{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;overflow:clip;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .4s}
 .stage>.hc.off{transform:translateY(-24px) scale(.98)}
-.stage>.otp.off{transform:translateY(28px)}
+.stage>.flow.off{transform:translateY(28px)}
 .fast{margin-top:18px;width:100%;max-width:640px;text-shadow:none}
 .fast .row1{display:flex;gap:10px;align-items:stretch}
 .fld{flex:1;display:flex;align-items:stretch;min-width:0;height:60px;border-radius:14px;background:rgba(14,10,28,.62);border:1px solid rgba(255,255,255,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s}
@@ -102,55 +102,116 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ph input{width:100%;height:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:18px;font-weight:500;padding:20px 16px 4px;letter-spacing:.01em}
 .ph label{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;color:rgba(255,255,255,.7);pointer-events:none;transition:all .18s var(--ease)}
 .ph input:focus+label,.ph input:not(:placeholder-shown)+label{top:15px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
-.fast .go{height:60px;padding:0 26px;font-size:19px;border-radius:14px;flex:none}
-.fast .go .sp{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
-.fast.busy .go .sp{display:block}.fast.busy .go svg{display:none}
+.ph input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
+.sbtn{height:60px;padding:0 26px;font-size:19px;border-radius:14px;flex:none}
+.sbtn .sp{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+.busy .sbtn .sp{display:block}.busy .sbtn svg{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fast .msg{min-height:0;margin-top:8px;font-size:14px;color:#ffb3b3;text-align:left;padding-left:4px}
-.fast .msg:empty{display:none}
+.msg{margin-top:8px;font-size:14px;color:#ffb3b3;text-align:left;padding-left:4px}
+.msg:empty{display:none}
 .fast .fine{margin-top:10px;font-size:13px;color:rgba(255,255,255,.62)}
-.fast .fine a{color:rgba(255,255,255,.85);text-underline-offset:3px}
-.orline{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;margin:20px auto 0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.fine a,.consent a{color:rgba(255,255,255,.85);text-underline-offset:3px}
+/* Turnstile slot (Cloudflare widget renders inside .ts) */
+.tsr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.tsr>div{overflow:hidden}
+.tsr.on{grid-template-rows:1fr}
+.ts{display:flex;justify-content:center;padding-top:12px;min-height:77px}
+.ts iframe{border-radius:10px}
+.tsfb{display:flex;align-items:center;gap:12px;width:300px;height:65px;padding:0 14px;border-radius:10px;background:#232323;border:1px solid #3a3a3a;color:#d9d9d9;font-size:14px;text-shadow:none}
+.tsfb i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1e8e3e}
+.tsfb i svg{width:14px;height:14px}
+.tsfb b{font-weight:600}
+.tsfb small{margin-left:auto;text-align:right;font-size:10px;line-height:1.3;color:#9a9a9a}
+.tsfb small strong{display:block;font-size:11px;letter-spacing:.04em;color:#f6821f}
+.orline{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;margin:20px auto 0;font-size:13px;font-weight:600;color:rgba(255,255,255,.55)}
 .orline::before,.orline::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2)}
 .hc .orline+.cta{margin-top:14px}
-/* OTP pane */
-.otp{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 120px;max-width:760px;margin:0 auto;width:100%;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-.otp .kick{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:rgba(116,67,255,.22);border:1px solid rgba(185,164,255,.35);font-size:13.5px;font-weight:700;letter-spacing:.02em;color:#e3d9ff;text-shadow:none}
-.otp .kick i{width:8px;height:8px;border-radius:50%;background:#91cd63;box-shadow:0 0 0 4px rgba(145,205,99,.2)}
-.otp h2{margin-top:20px;font-size:clamp(34px,4.6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.otp .to{margin-top:14px;font-size:clamp(17px,1.6vw,21px);font-weight:500;color:rgba(255,255,255,.9)}
-.otp .to b{font-weight:700;color:#fff;white-space:nowrap}
-.otp .chg{margin-top:8px;font-size:15.5px;font-weight:600;color:var(--lilac);text-decoration:underline;text-underline-offset:4px}
-.otp .chg:hover{color:#fff}
-.boxes{margin-top:34px;display:flex;gap:12px;justify-content:center;text-shadow:none}
-.boxes input{width:68px;height:84px;border-radius:16px;text-align:center;font:inherit;font-size:38px;font-weight:800;color:#fff;caret-color:var(--lilac);background:rgba(14,10,28,.62);border:1.5px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:0;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease),background .2s}
+/* flow panes */
+.flow{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 24px 128px;max-width:760px;margin:0 auto;width:100%;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.prog{display:flex;align-items:center;gap:10px;list-style:none;margin-bottom:26px;text-shadow:none}
+.prog li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.5)}
+.prog li+li::before{content:"";width:28px;height:2px;border-radius:2px;background:rgba(255,255,255,.22);margin-right:2px}
+.prog li.d+li::before,.prog li.d+li.c::before{background:var(--lilac)}
+.prog .k{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;border:1.5px solid rgba(255,255,255,.3)}
+.prog li.d{color:rgba(255,255,255,.85)}
+.prog li.d .k{background:var(--purple);border-color:var(--purple)}
+.prog li.d .k svg{width:14px;height:14px}
+.prog li.c{color:#fff}
+.prog li.c .k{border-color:var(--lilac);background:rgba(116,67,255,.3);box-shadow:0 0 0 4px rgba(116,67,255,.22)}
+.flow h2{font-size:clamp(34px,4.6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.flow .to{margin-top:14px;font-size:clamp(17px,1.6vw,21px);font-weight:500;color:rgba(255,255,255,.9);text-wrap:balance}
+.flow .to b{font-weight:700;color:#fff;white-space:nowrap}
+.lnk{font-size:15.5px;font-weight:600;color:var(--lilac);text-decoration:underline;text-underline-offset:4px}
+.lnk:hover{color:#fff}
+.flow .chg{margin-top:8px}
+.boxes{margin-top:34px;display:flex;gap:14px;justify-content:center;text-shadow:none}
+.boxes input{width:80px;height:96px;border-radius:18px;text-align:center;font:inherit;font-size:44px;font-weight:800;color:#fff;caret-color:var(--lilac);background:rgba(14,10,28,.62);border:1.5px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:0;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease),background .2s}
 .boxes input:focus{border-color:#c4b0ff;box-shadow:0 0 0 4px rgba(116,67,255,.38);transform:translateY(-2px)}
 .boxes input.f{background:rgba(116,67,255,.28);border-color:rgba(196,176,255,.7)}
-.boxes .gap{width:10px}
 .boxes.bad input{border-color:#ff8a8a;animation:shake .4s}
 .boxes.ok input{border-color:#91cd63;background:rgba(145,205,99,.18)}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.otp .oerr{margin-top:12px;font-size:15px;font-weight:600;color:#ffb3b3;min-height:22px}
-.otp .verify{margin-top:10px;min-width:340px}
-.otp .verify[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
-.otp .rs{margin-top:20px;font-size:15.5px;color:rgba(255,255,255,.78)}
-.otp .rs button{color:var(--lilac);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.otp .rs button:hover{color:#fff}
-.otp .rs .cd{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
-.otp .demo{margin-top:26px;font-size:13px;color:rgba(255,255,255,.55);max-width:34em}
-.otp .done{display:none;flex-direction:column;align-items:center}
-.otp.ok .done{display:flex}.otp.ok .form{display:none}
-.tick{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--purple);box-shadow:0 18px 60px -10px rgba(116,67,255,.9);animation:pop .6s var(--ease) both}
-.tick svg{width:48px;height:48px}
-.tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .25s var(--ease) forwards}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-@keyframes draw{to{stroke-dashoffset:0}}
-.otp .done h2{margin-top:24px}
-.otp .done .btn{margin-top:26px}
+.oerr{margin-top:12px;font-size:15px;font-weight:600;color:#ffb3b3;min-height:22px}
+.flow .verify{margin-top:10px;min-width:340px}
+.flow .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.rs{margin-top:20px;font-size:15.5px;color:rgba(255,255,255,.78)}
+.rs button{color:var(--lilac);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.rs button:hover{color:#fff}
+.cd{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+.demo{margin-top:22px;font-size:13px;color:rgba(255,255,255,.55);max-width:34em}
+/* email step */
+.mailf{margin-top:30px;width:100%;max-width:520px;text-shadow:none;text-align:left}
+.mailf .fld{height:62px}
+.hint{margin-top:10px;font-size:15px;color:rgba(255,255,255,.85);padding-left:4px}
+.hint:empty{display:none}
+.hint button{color:var(--lilac);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.8);cursor:pointer}
+.consent input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin-top:1px;border-radius:6px;border:1.5px solid rgba(255,255,255,.45);background:rgba(14,10,28,.6);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.consent input:checked{background:var(--purple);border-color:var(--purple)}
+.consent input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.consent input:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.consent.err input{border-color:#ff8a8a}
+.mailf .ts{justify-content:flex-start;padding-top:16px}
+.mailf .sbtn{width:100%;margin-top:16px;height:60px}
+.mailf .msg{margin-top:10px}
+/* inbox / done */
+.done{max-width:1120px;padding-top:8px}
+.done .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;text-align:left;width:100%}
+.done .lead .prog{margin-bottom:28px}
+.done .env{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:var(--purple);box-shadow:0 18px 60px -10px rgba(116,67,255,.9);margin-bottom:22px}
+.done .env svg{width:40px;height:40px}
+.flow.done h2{font-size:clamp(40px,5vw,64px)}
+.done .to{text-wrap:pretty}
+.done .to b{white-space:normal;word-break:break-all}
+.done .acts{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.done .acts .rs{margin:0;font-size:15px}
+.done .more{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:rgba(255,255,255,.7)}
+.next{list-style:none;counter-reset:n;padding:28px;border-radius:24px;background:rgba(14,10,28,.72);border:1px solid rgba(185,164,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-shadow:none;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.next h3{font-size:15px;font-weight:700;color:var(--lilac);margin-bottom:6px}
+.next li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.next li:first-of-type{border-top:0}
+.next li::before{content:counter(n);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(116,67,255,.25);color:#e3d9ff;border:1px solid rgba(185,164,255,.35)}
+.next b{display:block;font-size:17px;color:#fff;line-height:1.3}
+.next p{margin-top:4px;font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.5}
+.next p a{color:#fff;text-underline-offset:3px}
+.next .devmini{display:flex;gap:6px;margin-top:10px}
+.next .devmini span{width:34px;height:34px;border-radius:9px;background:var(--c);overflow:hidden;position:relative}
+.next .devmini img{position:absolute;width:70%;left:15%;top:12%}
+.next .trial b{color:#fff}
+.next .trial em{font-style:normal;color:var(--lilac)}
 .toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-200%);visibility:hidden;z-index:60;padding:12px 18px;border-radius:14px;background:rgba(18,12,36,.94);border:1px solid rgba(185,164,255,.3);color:#fff;font-size:15px;font-weight:600;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);transition:transform .45s var(--ease)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
-body.verifying .mcta{display:none}
+body.inflow .mcta{display:none}
+@media (max-width:1000px){.done .cols{grid-template-columns:1fr;gap:32px}}
 
+
+.btn-sub{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn-sub:hover{background:rgba(255,255,255,.2);border-color:#fff}
+#plans{scroll-margin-top:16px}
+.off10{display:inline-block;padding:14px 18px;border-radius:14px;background:var(--mist);color:var(--ink);font-size:16px;line-height:1.5;border:1px solid #ddd3ff}
+.off10 b{color:var(--purple-d)}
+.off10 a{color:var(--purple-d);font-weight:700;text-underline-offset:3px}
+.plan .ten-off{display:block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--purple-d)}
 /* arc divider + promo (Netflix) */
 .band{background:var(--night);color:#fff;position:relative;display:flow-root}
 .arc{position:relative;height:110px;margin-top:-110px;z-index:2;overflow:hidden;pointer-events:none}
@@ -315,7 +376,8 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   .ten .l{font-size:32px}
   .ten .l small{font-size:13.5px;margin-top:8px}
   .hc .ask{font-size:16px;margin-top:16px;max-width:22em}
-  .btn-lg{height:56px;font-size:18px;padding:0 26px;width:100%;max-width:360px}
+  .btn-lg{height:56px;font-size:18px;padding:0 22px;width:100%;max-width:360px}
+  .btn-sub.btn-lg{font-size:16.5px;white-space:normal;line-height:1.2}
   .hc .trust{font-size:14px;flex-wrap:wrap;justify-content:center}
   .arc{height:80px;margin-top:-80px}
   .arc::before{top:20px}
@@ -359,16 +421,25 @@ footer ul a:hover{color:#fff;text-decoration:underline}
 
   .fast .row1{flex-direction:column;gap:10px}
   .fld{height:58px;flex:none}
-  .fast .go{width:100%;height:56px;font-size:18px}
+  .sbtn{width:100%;height:56px;font-size:18px}
   .fast .fine{font-size:12.5px}
   .orline{margin-top:16px}
-  .otp{padding:28px 20px 84px}
-  .otp h2{font-size:34px}
-  .otp .to{font-size:16.5px}
-  .boxes{gap:8px;margin-top:28px}
-  .boxes input{width:calc((100vw - 40px - 56px)/6);max-width:52px;height:64px;font-size:28px;border-radius:12px}
-  .boxes .gap{width:8px}
-  .otp .verify{min-width:0}
+  .flow{padding:20px 20px 92px}
+  .flow h2,.flow.done h2{font-size:34px}
+  .flow .to{font-size:16.5px}
+  .prog{gap:6px;margin-bottom:22px}
+  .prog li{font-size:12.5px;gap:5px}
+  .prog li+li::before{width:12px}
+  .prog .k{width:22px;height:22px;font-size:11.5px}
+  .boxes{gap:12px;margin-top:28px}
+  .boxes input{width:64px;height:76px;font-size:34px;border-radius:14px}
+  .flow .verify{min-width:0}
+  .mailf{margin-top:24px}
+  .consent{font-size:13.5px}
+  .done .env{width:64px;height:64px;border-radius:18px;margin-bottom:18px}
+  .done .acts .btn{width:100%;max-width:none}
+  .next{padding:20px}
+  .next b{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -376,6 +447,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   .wall{transform:none!important}
 }
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
 <header class="hero" id="top">
@@ -405,34 +477,63 @@ footer ul a:hover{color:#fff;text-decoration:underline}
             <select id="cc" name="country" aria-label="Country code"><option value="US" data-d="1" data-f="🇺🇸" selected>United States (+1)</option><option value="CA" data-d="1" data-f="🇨🇦">Canada (+1)</option><option value="GB" data-d="44" data-f="🇬🇧">United Kingdom (+44)</option><option value="IE" data-d="353" data-f="🇮🇪">Ireland (+353)</option><option value="AU" data-d="61" data-f="🇦🇺">Australia (+61)</option><option value="NZ" data-d="64" data-f="🇳🇿">New Zealand (+64)</option><option value="DE" data-d="49" data-f="🇩🇪">Germany (+49)</option><option value="AT" data-d="43" data-f="🇦🇹">Austria (+43)</option><option value="CH" data-d="41" data-f="🇨🇭">Switzerland (+41)</option><option value="NL" data-d="31" data-f="🇳🇱">Netherlands (+31)</option><option value="BE" data-d="32" data-f="🇧🇪">Belgium (+32)</option><option value="FR" data-d="33" data-f="🇫🇷">France (+33)</option><option value="ES" data-d="34" data-f="🇪🇸">Spain (+34)</option><option value="PT" data-d="351" data-f="🇵🇹">Portugal (+351)</option><option value="IT" data-d="39" data-f="🇮🇹">Italy (+39)</option><option value="SE" data-d="46" data-f="🇸🇪">Sweden (+46)</option><option value="NO" data-d="47" data-f="🇳🇴">Norway (+47)</option><option value="DK" data-d="45" data-f="🇩🇰">Denmark (+45)</option><option value="FI" data-d="358" data-f="🇫🇮">Finland (+358)</option><option value="IS" data-d="354" data-f="🇮🇸">Iceland (+354)</option><option value="PL" data-d="48" data-f="🇵🇱">Poland (+48)</option><option value="GR" data-d="30" data-f="🇬🇷">Greece (+30)</option><option value="MX" data-d="52" data-f="🇲🇽">Mexico (+52)</option><option value="PR" data-d="1" data-f="🇵🇷">Puerto Rico (+1)</option><option value="DO" data-d="1" data-f="🇩🇴">Dominican Republic (+1)</option><option value="CO" data-d="57" data-f="🇨🇴">Colombia (+57)</option><option value="PE" data-d="51" data-f="🇵🇪">Peru (+51)</option><option value="CL" data-d="56" data-f="🇨🇱">Chile (+56)</option><option value="AR" data-d="54" data-f="🇦🇷">Argentina (+54)</option><option value="BR" data-d="55" data-f="🇧🇷">Brazil (+55)</option><option value="VE" data-d="58" data-f="🇻🇪">Venezuela (+58)</option><option value="EC" data-d="593" data-f="🇪🇨">Ecuador (+593)</option><option value="AE" data-d="971" data-f="🇦🇪">United Arab Emirates (+971)</option><option value="SA" data-d="966" data-f="🇸🇦">Saudi Arabia (+966)</option><option value="QA" data-d="974" data-f="🇶🇦">Qatar (+974)</option><option value="KW" data-d="965" data-f="🇰🇼">Kuwait (+965)</option><option value="JO" data-d="962" data-f="🇯🇴">Jordan (+962)</option><option value="LB" data-d="961" data-f="🇱🇧">Lebanon (+961)</option><option value="EG" data-d="20" data-f="🇪🇬">Egypt (+20)</option><option value="MA" data-d="212" data-f="🇲🇦">Morocco (+212)</option><option value="IL" data-d="972" data-f="🇮🇱">Israel (+972)</option><option value="TR" data-d="90" data-f="🇹🇷">Turkey (+90)</option><option value="IN" data-d="91" data-f="🇮🇳">India (+91)</option><option value="PH" data-d="63" data-f="🇵🇭">Philippines (+63)</option><option value="ZA" data-d="27" data-f="🇿🇦">South Africa (+27)</option></select></label>
           <div class="ph"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder=" " aria-describedby="fastMsg"><label for="phone">Phone number</label></div>
         </div>
-        <button class="btn btn-p go" type="submit">Start free trial <span class="sp" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="btn btn-p sbtn" type="submit">Start free trial <span class="sp" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <div class="tsr" id="tsrA"><div><div class="ts" id="tsA" aria-label="Human check"></div></div></div>
       <p class="msg" id="fastMsg" role="alert"></p>
-      <p class="fine">We'll text you a 6-digit code to verify your number. By continuing you agree to our <a href="https://cablerebel.com/privacy-policy">Privacy Policy</a>.</p>
+      <p class="fine">We'll text you a 4-digit code to verify your number. By continuing you agree to our <a href="https://cablerebel.com/privacy-policy">Privacy Policy</a>.</p>
     </form>
     <p class="orline in d4" aria-hidden="true">or</p>
-    <div class="cta in d4"><a class="btn btn-p btn-lg" href="https://cablerebel.com/trial">Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="cta in d4"><a class="btn btn-sub btn-lg" href="#plans">Start your first subscription with 10% off <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
     <p class="trust in d5"><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="#fab505"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20"><defs><linearGradient id="hs"><stop offset="30%" stop-color="#fab505"/><stop offset="30%" stop-color="#d9dde6"/></linearGradient></defs><path fill="url(#hs)" d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span><a href="https://www.trustpilot.com/review/cablerebel.cc" target="_blank" rel="noopener">4.3 out of 5 on Trustpilot</a>. Join 10,000+ people who trust us.</span></p>
   </div>
-  <section class="otp pane off" id="paneB" aria-labelledby="otpH" aria-hidden="true">
-    <div class="form">
-      <span class="kick"><i></i>Almost there · Verify your number</span>
-      <h2 id="otpH">Enter the 6-digit code</h2>
-      <p class="to">We sent it to <b id="otpTo">+1 (555) 010-0123</b></p>
-      <button type="button" class="chg" id="chg">Change number</button>
-      <form id="otpForm" novalidate>
-        <div class="boxes" id="boxes" role="group" aria-label="6-digit verification code"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Digit 1 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 2 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 3 of 6"><span class="gap" aria-hidden="true"></span><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 4 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 5 of 6"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 6 of 6"></div>
-        <p class="oerr" id="oerr" role="alert"></p>
-        <button class="btn btn-p btn-lg verify" id="verify" type="submit" disabled>Verify and start watching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </form>
-      <p class="rs" id="rs" aria-live="polite"></p>
-      <p class="demo">Preview demo: no SMS is sent and nothing is submitted. Any 6 digits verify; 000000 shows the error state.</p>
-    </div>
-    <div class="done" aria-live="polite">
-      <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <h2>Number verified</h2>
-      <p class="to">Next, finish your account to start your 10 days free.</p>
-      <a class="btn btn-p btn-lg" href="https://cablerebel.com/trial">Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <section class="flow otp pane off" id="paneB" data-step="2" aria-labelledby="otpH" aria-hidden="true">
+    <ol class="prog" aria-label="Signup progress"><li class="d"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Phone</li><li class="c" aria-current="step"><span class="k">2</span>Code</li><li class=""><span class="k">3</span>Email</li><li class=""><span class="k">4</span>Done</li></ol>
+    <h2 id="otpH">Enter the 4&#8209;digit code</h2>
+    <p class="to">We sent it to <b id="otpTo">+1 (555) 010-0123</b></p>
+    <button type="button" class="lnk chg" id="chg">Change number</button>
+    <form id="otpForm" novalidate>
+      <div class="boxes" id="boxes" role="group" aria-label="4-digit verification code"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Digit 1 of 4"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 2 of 4"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 3 of 4"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digit 4 of 4"></div>
+      <p class="oerr" id="oerr" role="alert"></p>
+      <button class="btn btn-p btn-lg verify" id="verify" type="submit" disabled>Verify and continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </form>
+    <p class="rs" id="rs" aria-live="polite"></p>
+    <p class="demo">Preview demo: no SMS is sent and nothing is submitted. Any 4 digits verify; 0000 shows the error state.</p>
+  </section>
+  <section class="flow mail pane off" id="paneC" data-step="3" aria-labelledby="mailH" aria-hidden="true">
+    <ol class="prog" aria-label="Signup progress"><li class="d"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Phone</li><li class="d"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Code</li><li class="c" aria-current="step"><span class="k">3</span>Email</li><li class=""><span class="k">4</span>Done</li></ol>
+    <h2 id="mailH">Where should we send your login?</h2>
+    <p class="to">Your number <b id="mailPh">+1 (555) 010-0123</b> is verified. Add your email and we'll send your username and a link to set your password.</p>
+    <form class="mailf" id="mailf" novalidate>
+      <div class="fld" id="efld"><div class="ph"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder=" " aria-describedby="mailMsg mailHint"><label for="email">Email address</label></div></div>
+      <p class="hint" id="mailHint" aria-live="polite"></p>
+      <label class="consent" id="consentL"><input type="checkbox" id="consent"><span>I agree to give my personal data and accept the <a href="https://cablerebel.com/privacy-policy">Privacy Policy</a> and <a href="https://cablerebel.com/terms-of-service">Terms of Service</a>.</span></label>
+      <div class="ts" id="tsC" aria-label="Human check"></div>
+      <button class="btn btn-p sbtn" id="sendMail" type="submit">Send my login details <span class="sp" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="msg" id="mailMsg" role="alert"></p>
+    </form>
+  </section>
+  <section class="flow done pane off" id="paneD" data-step="4" aria-labelledby="doneH" aria-hidden="true">
+    <div class="cols">
+      <div class="lead">
+        <ol class="prog" aria-label="Signup progress"><li class="d"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Phone</li><li class="d"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Code</li><li class="d"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Email</li><li class="d" aria-current="step"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Done</li></ol>
+        <span class="env" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
+        <h2 id="doneH">Check your inbox</h2>
+        <p class="to">We sent your username and a link to set your password to <b id="doneMail">alex@example.com</b>.</p>
+        <div class="acts">
+          <a class="btn btn-p btn-lg" href="https://cablerebel.com/Login">Start watching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+        <p class="rs" id="mrs" aria-live="polite"></p>
+        <p class="more"><button type="button" class="lnk" id="chgMail">Change email</button><a class="lnk" href="https://cablerebel.com/cr-chat">Chat with us 24/7</a></p>
+      </div>
+      <ol class="next" aria-label="What happens next">
+        <h3>What's next</h3>
+        <li><span><b>Open the email from Cable Rebel</b><p>The subject is “Your Cable Rebel trial is live”. If it isn't there in a few minutes, check your spam folder.</p></span></li>
+        <li><span><b>Set your password and log in</b><p>Use your username and new password at <a href="https://cablerebel.com/Login">cablerebel.com/Login</a>.</p></span></li>
+        <li><span><b>Add your devices</b><p>iOS and Mac, Android mobile and TV, FireStick and Fire TV, Windows and Kodi. Watch on up to 5 devices.</p>
+          <span class="devmini" aria-hidden="true"><span style="--c:#fbb000"><img src="img/dev-apple.webp" alt=""></span><span style="--c:#1fa50c"><img src="img/dev-android.webp" alt=""></span><span style="--c:#0a74d8"><img src="img/dev-windows.webp" alt=""></span><span style="--c:#ff6200"><img src="img/dev-firetv.webp" alt=""></span><span style="--c:#17b2e7"><img src="img/dev-kodi.webp" alt=""></span></span></span></li>
+        <li class="trial"><span><b>Your 10 days free run until <em id="trialEnd">December 11, 2026</em></b><p>1,000+ HD channels and 5,000+ movies and shows. When the trial ends, pick a plan from $24.99.</p></span></li>
+      </ol>
     </div>
   </section>
   </div>
@@ -484,14 +585,14 @@ footer ul a:hover{color:#fff;text-decoration:underline}
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 devices per user</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7443ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 live chat support</li>
       </ul>
-      <a class="btn btn-p btn-md" href="https://cablerebel.com/trial">Start your 10-day free trial</a>
+      <p class="off10"><b>10% off your first subscription.</b> Choose a plan to subscribe today, or <a href="#top" data-start>start with 10 days free</a>.</p>
     </div>
     <div>
       <div class="pgrid">
-        <a class="plan rev d1" href="https://cablerebel.com/register"><span class="nm">Essential <span class="days">30 days</span></span><span class="desc">Enjoy our movies and live TV channels for 30 days.</span><span class="pr">$24.99</span><span class="pm">$24.99 a month</span><span class="go">Choose Essential</span></a>
-        <a class="plan rev d2" href="https://cablerebel.com/register"><span class="nm">Plus <span class="days">90 days</span></span><span class="desc">Enjoy our movies and live TV channels for 90 days.</span><span class="pr">$51.99</span><span class="pm">About $17.33 a month<span class="save">Save 31%</span></span><span class="go">Choose Plus</span></a>
-        <a class="plan best rev d3" href="https://cablerebel.com/register"><span class="tag">Best value</span><span class="nm">Premium <span class="days">180 days</span></span><span class="desc">Enjoy our movies and live TV channels for 180 days.</span><span class="pr">$89.99</span><span class="pm">About $15.00 a month<span class="save">Save 40%</span></span><span class="go">Choose Premium</span></a>
-        <a class="plan rev d4" href="https://cablerebel.com/register"><span class="nm">Ultimate <span class="days">365 days</span></span><span class="desc">Enjoy our movies and live TV channels for 365 days. Paid annually.</span><span class="pr">$159.99</span><span class="pm">About $13.33 a month<span class="save">Save 47%</span></span><span class="go">Choose Ultimate</span></a>
+        <a class="plan rev d1" href="https://cablerebel.com/register"><span class="nm">Essential <span class="days">30 days</span></span><span class="desc">Enjoy our movies and live TV channels for 30 days.</span><span class="pr">$24.99</span><span class="pm">$24.99 a month</span><span class="ten-off">10% off your first subscription</span><span class="go">Subscribe to Essential</span></a>
+        <a class="plan rev d2" href="https://cablerebel.com/register"><span class="nm">Plus <span class="days">90 days</span></span><span class="desc">Enjoy our movies and live TV channels for 90 days.</span><span class="pr">$51.99</span><span class="pm">About $17.33 a month<span class="save">Save 31%</span></span><span class="ten-off">10% off your first subscription</span><span class="go">Subscribe to Plus</span></a>
+        <a class="plan best rev d3" href="https://cablerebel.com/register"><span class="tag">Best value</span><span class="nm">Premium <span class="days">180 days</span></span><span class="desc">Enjoy our movies and live TV channels for 180 days.</span><span class="pr">$89.99</span><span class="pm">About $15.00 a month<span class="save">Save 40%</span></span><span class="ten-off">10% off your first subscription</span><span class="go">Subscribe to Premium</span></a>
+        <a class="plan rev d4" href="https://cablerebel.com/register"><span class="nm">Ultimate <span class="days">365 days</span></span><span class="desc">Enjoy our movies and live TV channels for 365 days. Paid annually.</span><span class="pr">$159.99</span><span class="pm">About $13.33 a month<span class="save">Save 47%</span></span><span class="ten-off">10% off your first subscription</span><span class="go">Subscribe to Ultimate</span></a>
       </div>
       <p class="fine">Savings compare each plan with paying $24.99 every 30 days. Refund requests are reviewed case by case and must be sent within 7 days. See the <a href="https://cablerebel.com/refund-policy">refund policy</a>.</p>
     </div>
@@ -546,7 +647,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   <div class="rev">
     <h2>Ready to watch? Your first 10 days are free.</h2>
     <p>1,000+ HD channels and 5,000+ movies and shows on up to 5 devices. Plans from $24.99 when you're ready.</p>
-    <a class="btn btn-p btn-lg" href="https://cablerebel.com/trial">Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="btn btn-p btn-lg" href="#top" data-start>Start your 10-day free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
 </section>
 </main>
@@ -566,7 +667,7 @@ footer ul a:hover{color:#fff;text-decoration:underline}
 <div class="toast" id="toast" role="status"></div>
 <div class="mcta" id="mcta">
   <span class="t"><b>10 days free</b>Plans from $24.99</span>
-  <a class="btn btn-p" href="https://cablerebel.com/trial">Start free trial</a>
+  <a class="btn btn-p" href="#top" data-start>Start free trial</a>
 </div>
 
 <script>
@@ -587,56 +688,126 @@ footer ul a:hover{color:#fff;text-decoration:underline}
   if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(x){io.observe(x);});}
   else els.forEach(function(x){x.classList.add('on');});
 
-  // ===== v3.1 fast phone signup + OTP demo (no network calls) =====
-  var stage=document.getElementById('stage'),A=document.getElementById('paneA'),B=document.getElementById('paneB'),
-      fast=document.getElementById('fast'),cc=document.getElementById('cc'),ph=document.getElementById('phone'),fld=document.getElementById('fld'),
-      msg=document.getElementById('fastMsg'),boxes=[].slice.call(document.querySelectorAll('#boxes input')),bw=document.getElementById('boxes'),
-      vb=document.getElementById('verify'),oerr=document.getElementById('oerr'),rs=document.getElementById('rs'),to=document.getElementById('otpTo'),toast=document.getElementById('toast'),timer=null;
+  // ===== v3.2 signup flow demo: phone > Turnstile > 4-digit code > email > inbox. No network calls except Cloudflare's Turnstile test widget. =====
+  var TS_SITEKEY='1x00000000000000000000AA'; // Cloudflare public TEST key (always passes). Swap for CR's real sitekey in production.
+  var $=function(id){return document.getElementById(id);};
+  var panes={'':$('paneA'),'#verify':$('paneB'),'#email':$('paneC'),'#done':$('paneD')};
+  var fast=$('fast'),cc=$('cc'),ph=$('phone'),fld=$('fld'),msg=$('fastMsg'),tsrA=$('tsrA'),
+      boxes=[].slice.call(document.querySelectorAll('#boxes input')),bw=$('boxes'),vb=$('verify'),oerr=$('oerr'),rs=$('rs'),
+      em=$('email'),efld=$('efld'),hint=$('mailHint'),mmsg=$('mailMsg'),consent=$('consent'),mailf=$('mailf'),
+      toast=$('toast'),timer=null,mtimer=null,cur='',fullPhone='';
+  var ts={A:{id:null,token:null,wait:null},C:{id:null,token:null,wait:null}};
   function opt(){return cc.options[cc.selectedIndex];}
-  function syncCC(){var o=opt();document.getElementById('ccFlag').textContent=o.getAttribute('data-f');document.getElementById('ccDial').textContent='+'+o.getAttribute('data-d');}
+  function syncCC(){var o=opt();$('ccFlag').textContent=o.getAttribute('data-f');$('ccDial').textContent='+'+o.getAttribute('data-d');}
   cc.addEventListener('change',function(){syncCC();ph.focus();});
   function digits(v){return (v||'').replace(/\D/g,'');}
-  function fmt(d){ if(opt().value!=='US'&&opt().value!=='CA')return d.replace(/(\d{3,4})(?=\d)/g,'$1 ').trim();
-    d=d.slice(0,10); if(d.length<4)return d; if(d.length<7)return '('+d.slice(0,3)+') '+d.slice(3); return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);}
-  ph.addEventListener('input',function(){var d=digits(ph.value);if(opt().value==='US'||opt().value==='CA'){if(d.length===11&&d[0]==='1')d=d.slice(1);}ph.value=fmt(d);fld.classList.remove('err');msg.textContent='';});
-  function showToast(t){toast.textContent=t;toast.classList.add('on');clearTimeout(showToast.t);showToast.t=setTimeout(function(){toast.classList.remove('on');},2600);}
-  function go(toB,push){
-    A.classList.toggle('off',toB);B.classList.toggle('off',!toB);A.setAttribute('aria-hidden',toB);B.setAttribute('aria-hidden',!toB);
-    if('inert' in A){A.inert=toB;B.inert=!toB;}
-    document.body.classList.toggle('verifying',toB);
-    if(push&&history.pushState)history.pushState({v:toB},'',toB?'#verify':location.pathname+location.search);
-    if(toB){B.classList.remove('ok');clearBoxes();startCd();var tp=document.getElementById('top').getBoundingClientRect().top;if(tp<-40)window.scrollTo({top:0,behavior:rm?'auto':'smooth'});setTimeout(function(){boxes[0].focus({preventScroll:true});},rm?0:420);}
-    else{clearInterval(timer);setTimeout(function(){ph.focus({preventScroll:true});},rm?0:420);}
+  function nanp(){return opt().getAttribute('data-d')==='1';}
+  function fmt(d){if(!nanp())return d.replace(/(\d{3,4})(?=\d)/g,'$1 ').trim();
+    d=d.slice(0,10);if(d.length<4)return d;if(d.length<7)return '('+d.slice(0,3)+') '+d.slice(3);return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);}
+  ph.addEventListener('input',function(){var d=digits(ph.value);if(nanp()&&d.length===11&&d[0]==='1')d=d.slice(1);ph.value=fmt(d);fld.classList.remove('err');msg.textContent='';});
+  function showToast(t){toast.textContent=t;toast.classList.add('on');clearTimeout(showToast.t);showToast.t=setTimeout(function(){toast.classList.remove('on');},2800);}
+  // --- Turnstile ---
+  function tsReady(cb){if(window.turnstile)return cb();var n=0,iv=setInterval(function(){if(window.turnstile){clearInterval(iv);cb();}else if(++n>80){clearInterval(iv);cb(true);}},100);}
+  function tsRender(key,el,onToken){var t=ts[key];
+    tsReady(function(fail){
+      if(fail){onToken(null,'The human check didn\u2019t load. Check your connection and try again.');return;}
+      if(t.id!==null){try{turnstile.reset(t.id);}catch(e){}t.token=null;return;}
+      t.id=turnstile.render(el,{sitekey:TS_SITEKEY,theme:'dark',size:'normal',action:key==='A'?'send_code':'register',
+        callback:function(tok){t.token=tok;onToken(tok);},
+        'expired-callback':function(){t.token=null;},
+        'error-callback':function(){t.token=null;onToken(null,'The human check failed. Try again.');}});
+    });}
+  // --- pane switching ---
+  function show(h,push,replace){
+    if(!(h in panes))h='';cur=h;var hero=$('top');hero.scrollTop=0;hero.scrollLeft=0;
+    Object.keys(panes).forEach(function(k){var p=panes[k],on=k===h;p.classList.toggle('off',!on);p.setAttribute('aria-hidden',!on);if('inert' in p)p.inert=!on;});
+    document.body.classList.toggle('inflow',h!=='');
+    var url=h||location.pathname+location.search;
+    if(push&&history.pushState)history.pushState({h:h},'',url);else if(replace&&history.replaceState)history.replaceState({h:h},'',url);
+    var tp=$('top').getBoundingClientRect().top;if(tp<-40)window.scrollTo({top:0,behavior:rm?'auto':'smooth'});
+    clearInterval(timer);clearInterval(mtimer);
+    var later=function(f){setTimeout(f,rm?0:420);};
+    if(h==='#verify'){clearBoxes();startCd();later(function(){boxes[0].focus({preventScroll:true});});}
+    else if(h==='#email'){mmsg.textContent='';tsRender('C',$('tsC'),function(tok,err){if(err)mmsg.textContent=err;else if(mailf.classList.contains('wait'))sendMail();});later(function(){em.focus({preventScroll:true});});}
+    else if(h==='#done'){startMailCd();}
+    else{later(function(){ph.focus({preventScroll:true});});}
   }
-  fast.addEventListener('submit',function(e){e.preventDefault();var d=digits(ph.value),c=opt().value,min=(c==='US'||c==='CA')?10:7;
+  window.addEventListener('popstate',function(){show(location.hash,false);});
+  // --- step 1: phone + Turnstile ---
+  function sendCode(){fast.classList.add('busy');
+    // PRODUCTION: POST /api/proxy/api/public/sendPhoneVerificationCodeAndCreateLead {googleCaptcha: ts.A.token, leadData:{phone: fullPhone, ...}}
+    setTimeout(function(){fast.classList.remove('busy');$('otpTo').textContent=fullPhone;$('mailPh').textContent=fullPhone;show('#verify',true);},rm?0:650);}
+  fast.addEventListener('submit',function(e){e.preventDefault();var d=digits(ph.value),min=nanp()?10:7;
     if(d.length<min){fld.classList.add('err');msg.textContent=d.length?'Enter a valid phone number.':'Enter your phone number to get a code.';ph.focus();return;}
-    to.textContent='+'+opt().getAttribute('data-d')+' '+fmt(d);
-    fast.classList.add('busy');setTimeout(function(){fast.classList.remove('busy');go(true,true);},rm?0:650);});
-  document.getElementById('chg').addEventListener('click',function(){if(location.hash==='#verify'&&history.state&&history.state.v)history.back();else go(false,true);});
-  window.addEventListener('popstate',function(){go(location.hash==='#verify',false);});
+    fullPhone='+'+opt().getAttribute('data-d')+' '+fmt(d);msg.textContent='';
+    if(ts.A.token)return sendCode();
+    tsrA.classList.add('on');fast.classList.add('busy');
+    tsRender('A',$('tsA'),function(tok,err){if(!fast.classList.contains('busy'))return;if(err){fast.classList.remove('busy');msg.textContent=err;return;}setTimeout(sendCode,rm?0:500);});
+  });
+  $('chg').addEventListener('click',function(){ts.A.token=null;if(ts.A.id!==null)try{turnstile.reset(ts.A.id);}catch(e){}
+    if(history.state&&history.state.h==='#verify')history.back();else show('',true);});
+  // --- step 2: 4-digit code ---
+  var N=boxes.length;
   function code(){return boxes.map(function(b){return b.value;}).join('');}
   function clearBoxes(){boxes.forEach(function(b){b.value='';b.classList.remove('f');});bw.classList.remove('bad','ok');oerr.textContent='';vb.disabled=true;}
-  function upd(){boxes.forEach(function(b){b.classList.toggle('f',!!b.value);});var c=code();vb.disabled=c.length!==6;bw.classList.remove('bad');oerr.textContent='';if(c.length===6)setTimeout(verify,rm?0:250);}
-  function fill(from,str){var ds=digits(str).split('');for(var i=from;i<6&&ds.length;i++)boxes[i].value=ds.shift();var n=Math.min(5,from+digits(str).length);boxes[n].focus();upd();}
+  function upd(){boxes.forEach(function(b){b.classList.toggle('f',!!b.value);});var c=code();vb.disabled=c.length!==N;bw.classList.remove('bad');oerr.textContent='';if(c.length===N)setTimeout(verify,rm?0:250);}
+  function fill(from,str){var ds=digits(str).split('');if(ds.length>=N)from=0;for(var i=from;i<N&&ds.length;i++)boxes[i].value=ds.shift();var n=Math.min(N-1,from+digits(str).length);boxes[n].focus();upd();}
   boxes.forEach(function(b,i){
-    b.addEventListener('input',function(){var v=digits(b.value);if(v.length>1){b.value='';fill(i,v);return;}b.value=v;if(v&&i<5)boxes[i+1].focus();upd();});
+    b.addEventListener('input',function(){var v=digits(b.value);if(v.length>1){b.value='';fill(i,v);return;}b.value=v;if(v&&i<N-1)boxes[i+1].focus();upd();});
     b.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!b.value&&i>0){boxes[i-1].value='';boxes[i-1].focus();upd();e.preventDefault();}
-      else if(e.key==='ArrowLeft'&&i>0){boxes[i-1].focus();e.preventDefault();}else if(e.key==='ArrowRight'&&i<5){boxes[i+1].focus();e.preventDefault();}});
+      else if(e.key==='ArrowLeft'&&i>0){boxes[i-1].focus();e.preventDefault();}else if(e.key==='ArrowRight'&&i<N-1){boxes[i+1].focus();e.preventDefault();}});
     b.addEventListener('paste',function(e){var t=(e.clipboardData||window.clipboardData).getData('text');e.preventDefault();fill(i,t);});
     b.addEventListener('focus',function(){b.select();});
   });
   var busy=false;
-  function verify(){if(busy||code().length!==6)return;busy=true;vb.disabled=true;
+  function verify(){if(busy||code().length!==N||cur!=='#verify')return;busy=true;vb.disabled=true;
     setTimeout(function(){busy=false;
-      if(code()==='000000'){bw.classList.add('bad');oerr.textContent='Incorrect verification code. Check the code and try again.';vb.disabled=false;boxes[5].focus();return;}
-      bw.classList.add('ok');clearInterval(timer);setTimeout(function(){B.classList.add('ok');},rm?0:450);},rm?0:600);}
-  document.getElementById('otpForm').addEventListener('submit',function(e){e.preventDefault();verify();});
+      if(/^0+$/.test(code())){bw.classList.add('bad');oerr.textContent='Incorrect verification code. Check the code and try again.';vb.disabled=false;boxes[N-1].focus();return;}
+      bw.classList.add('ok');clearInterval(timer);
+      var end=new Date(Date.now()+10*864e5);$('trialEnd').textContent=end.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+      setTimeout(function(){show('#email',false,true);},rm?0:550);},rm?0:600);}
+  $('otpForm').addEventListener('submit',function(e){e.preventDefault();verify();});
   function startCd(){var n=30;clearInterval(timer);
     function r(){if(n>0){rs.innerHTML='Didn\u2019t get it? Resend code in <span class="cd">0:'+(n<10?'0':'')+n+'</span>';}else{clearInterval(timer);rs.innerHTML='Didn\u2019t get it? <button type="button" id="resend">Resend code</button>';
-      document.getElementById('resend').onclick=function(){showToast('New code sent (demo, no SMS sent)');clearBoxes();boxes[0].focus();startCd();};}n--;}
+      $('resend').onclick=function(){showToast('New code sent (demo, no SMS sent)');clearBoxes();boxes[0].focus();startCd();};}n--;}
     r();timer=setInterval(r,1000);}
+  // --- step 3: email ---
+  var DOM=['gmail.com','yahoo.com','hotmail.com','outlook.com','icloud.com','aol.com','live.com','msn.com','me.com','comcast.net','att.net','verizon.net','protonmail.com','ymail.com','mail.com','gmx.com','gmx.de','web.de','yahoo.co.uk','hotmail.co.uk','btinternet.com','sbcglobal.net','bellsouth.net','cox.net','charter.net'];
+  function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i];}for(j=0;j<=b.length;j++)m[0][j]=j;
+    for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1),(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])?m[i-2][j-2]+1:99);return m[a.length][b.length];}
+  function suggest(v){var at=v.lastIndexOf('@');if(at<1)return null;var dom=v.slice(at+1).toLowerCase();if(!dom||DOM.indexOf(dom)>=0)return null;
+    var best=null,bd=3;DOM.forEach(function(d){var x=lev(dom,d);if(x<bd){bd=x;best=d;}});
+    if(!best){var fix=dom.replace(/\.(con|cmo|ocm|vom|xom|comm|om|co)$/,'.com').replace(/\.(nte|ner|nt)$/,'.net');if(fix!==dom)best=fix;}
+    return best&&best!==dom?v.slice(0,at+1)+best:null;}
+  function okMail(v){return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);}
+  function doHint(){var s=suggest(em.value.trim());if(s){hint.innerHTML='Did you mean <button type="button" id="fixMail"></button>?';var b=$('fixMail');b.textContent=s;b.onclick=function(){em.value=s;hint.textContent='';em.focus();};}else hint.textContent='';}
+  em.addEventListener('blur',doHint);
+  em.addEventListener('input',function(){efld.classList.remove('err');mmsg.textContent='';if(hint.textContent)doHint();});
+  consent.addEventListener('change',function(){$('consentL').classList.remove('err');mmsg.textContent='';});
+  function sendMail(){mailf.classList.remove('wait');mailf.classList.add('busy');
+    // PRODUCTION: POST /api/proxy/api/public/register {googleCaptcha: ts.C.token, ...registerData, email, phoneVerificationCode, codeId, leadId}
+    setTimeout(function(){mailf.classList.remove('busy');$('doneMail').textContent=em.value.trim();show('#done',true);},rm?0:1100);}
+  mailf.addEventListener('submit',function(e){e.preventDefault();var v=em.value.trim();
+    if(!okMail(v)){efld.classList.add('err');mmsg.textContent=v?'Enter a valid email address, like name@example.com.':'Enter your email address.';em.focus();return;}
+    if(!consent.checked){$('consentL').classList.add('err');mmsg.textContent='Tick the box to agree to the Privacy Policy and Terms.';return;}
+    if(!ts.C.token){mailf.classList.add('busy','wait');mmsg.textContent='';return;}
+    sendMail();});
+  // --- step 4: inbox ---
+  function startMailCd(){var n=30;clearInterval(mtimer);var el=$('mrs');
+    function r(){if(n>0){el.innerHTML='Didn\u2019t get it? Resend email in <span class="cd">0:'+(n<10?'0':'')+n+'</span>';}else{clearInterval(mtimer);el.innerHTML='Didn\u2019t get it? <button type="button" id="resendMail">Resend email</button>';
+      $('resendMail').onclick=function(){showToast('Login details sent again (demo, no email sent)');startMailCd();};}n--;}
+    r();mtimer=setInterval(r,1000);}
+  $('chgMail').addEventListener('click',function(){ts.C.token=null;if(ts.C.id!==null)try{turnstile.reset(ts.C.id);}catch(e){}
+    if(history.state&&history.state.h==='#done')history.back();else show('#email',true);});
+  // other trial CTAs jump to the phone form
+  document.querySelectorAll('[data-start]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(cur!=='')show('',true);
+    window.scrollTo({top:0,behavior:rm?'auto':'smooth'});setTimeout(function(){ph.focus({preventScroll:true});},rm?0:500);});});
   syncCC();
-  if(location.hash==='#verify'){var qp=new URLSearchParams(location.search);ph.value=fmt(digits(qp.get('p')||'5550100123'));to.textContent='+1 '+ph.value;go(true,false);}
+  // deep links for review: #verify, #email, #done
+  if(location.hash in panes&&location.hash){ph.value='(555) 010-0123';fullPhone='+1 (555) 010-0123';$('otpTo').textContent=fullPhone;$('mailPh').textContent=fullPhone;
+    var end=new Date(Date.now()+10*864e5);$('trialEnd').textContent=end.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    if(location.hash==='#done'){em.value='alex@example.com';$('doneMail').textContent='alex@example.com';}
+    show(location.hash,false);}
   // accordion
   document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){
     var q=b.parentNode,open=q.classList.contains('open');
